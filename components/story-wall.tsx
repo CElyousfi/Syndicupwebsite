@@ -323,8 +323,8 @@ function StoryPlayer({
             </button>
           </div>
 
-          <div className="mt-4 flex items-end justify-between gap-4">
-            <div className="min-w-0">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+            <div className="min-w-[62%] flex-1">
               <p className="text-[12.5px] font-semibold text-action-deep">{story.role}</p>
               <p className="mt-0.5 text-balance text-[20px] font-bold leading-[1.2] tracking-[-0.02em] text-ink">{story.title}</p>
             </div>
