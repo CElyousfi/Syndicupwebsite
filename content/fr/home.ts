@@ -133,6 +133,13 @@ export const home: SiteContent["home"] = {
       label:
         "Devant leur résidence, 4 copropriétaires s'énervent : une facture à la main, un doigt pointé vers l'immeuble, un téléphone qui ne répond pas. À côté, un 5e, calme, regarde son téléphone : Dari, l'assistant SyndicUp, lui répond.",
     },
+    // Les mêmes chiffres que les maquettes et la boucle « Saisi une fois » (résidence de démonstration).
+    chips: [
+      { icon: "check", tone: "sage", title: "Paiement reçu", meta: "Lot A-12 · 1 065,20 MAD" },
+      { icon: "sms", tone: "tosca", title: "Dari a répondu", meta: "B-04 · pourquoi 89,88 MAD ?" },
+      { icon: "review", tone: "sand", title: "Annexe 10 générée", meta: "48 lots · 10 000 tantièmes" },
+      { icon: "assembly", tone: "lilac", title: "Vote clos, PV généré", meta: "Quorum 7 320 / 10 000" },
+    ],
   },
 
   heroSlides: [

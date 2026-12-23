@@ -11,12 +11,12 @@ import { href, type Locale } from "@/lib/i18n";
  */
 export function CityGrid({ cities, locale }: { cities: CityCard[]; locale: Locale }) {
   return (
-    <ul className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+    <ul className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden" data-reveal-children>
       {cities.map((c) => (
         <li key={c.city} className="w-[84%] shrink-0 snap-start sm:w-auto">
           <Link
             href={href(locale, c.href)}
-            className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-hairline bg-white outline-offset-4 transition-shadow hover:shadow-[var(--shadow-lift)]"
+            className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-hairline bg-white outline-offset-4 transition-[box-shadow,translate] duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-float)]"
           >
             {/* La photo, entière et sans voile : rien ne passe dessus. */}
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-ground">
@@ -26,7 +26,7 @@ export function CityGrid({ cities, locale }: { cities: CityCard[]; locale: Local
                 fill
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 420px"
                 quality={95}
-                className="object-cover"
+                className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
                 style={{ objectPosition: c.position }}
               />
             </div>

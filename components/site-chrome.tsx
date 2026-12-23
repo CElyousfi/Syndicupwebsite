@@ -73,13 +73,13 @@ const CTA_ICONS: UiIconName[] = ["gift", "upload", "unlock"];
 
 export function CtaBand({ locale, c }: { locale: Locale; c: SiteContent }) {
   return (
-    <div className="bg-white">
+    <div className="bg-white" data-motion-scope>
       <section className="shell py-[112px]">
         {/*
          * Bande pleine couleur de marque, comme la référence : le vert profond
          * porte le dernier argument, un ruban estompé anime le fond.
          */}
-        <div className="relative overflow-hidden rounded-2xl text-white">
+        <div className="relative overflow-hidden rounded-2xl text-white" data-reveal="scale" data-watch>
           {/* Le fond, sur la recette des cartes-chiffres : un dégradé de deux
             nuances du vert vif, puis un seul long gribouillis cursif dans une
             troisième nuance, bouts ronds, qui déborde du cadre. */}
@@ -96,13 +96,18 @@ export function CtaBand({ locale, c }: { locale: Locale; c: SiteContent }) {
               </linearGradient>
             </defs>
             <rect width="1200" height="520" fill="url(#cta-band-bg)" />
-            <path
-              d="M -120 380 C 120 60 380 40 420 260 C 460 480 160 520 260 300 C 360 80 700 -60 820 180 C 940 420 640 560 720 340 C 800 120 1120 60 1320 260"
-              stroke="#2f9f6a"
-              strokeWidth="92"
-              strokeLinecap="round"
-              fill="none"
-            />
+            {/* Le gribouillis se trace à l'arrivée du bandeau, puis dérive à peine. */}
+            <g className="drift-slow">
+              <path
+                d="M -120 380 C 120 60 380 40 420 260 C 460 480 160 520 260 300 C 360 80 700 -60 820 180 C 940 420 640 560 720 340 C 800 120 1120 60 1320 260"
+                pathLength={1}
+                className="draw-path"
+                stroke="#2f9f6a"
+                strokeWidth="92"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </g>
           </svg>
           <div className="relative px-6 py-20 text-center sm:px-10">
             <span className="mono text-[11.5px] tracking-[0.08em] text-sage">

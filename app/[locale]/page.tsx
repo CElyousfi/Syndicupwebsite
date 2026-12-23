@@ -13,6 +13,8 @@ import { CityGrid } from "@/components/city-grid";
 import { DariMotion } from "@/components/dari";
 import { PortfolioCarousel } from "@/components/portfolio-carousel";
 import { ProofRibbon } from "@/components/proof-ribbon";
+import { ProofThread } from "@/components/proof-thread";
+import { StoryWall } from "@/components/story-wall";
 import { Mockup } from "@/components/mockups";
 import { RoleTabs } from "@/components/role-tabs";
 import { Scene } from "@/components/scene";
@@ -80,8 +82,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 className="h-section">{h.video.title}</h2>
           <p>{h.video.lede}</p>
         </div>
-        <div className="mx-auto max-w-[1180px]">
-          <div className="overflow-hidden rounded-[24px] border border-white bg-[#ecf2ec] shadow-[0_40px_80px_-44px_rgb(32_60_45_/_0.45)]">
+        <div className="relative mx-auto max-w-[1180px]" data-reveal="scale">
+          <div aria-hidden="true" className="aurora -inset-x-28 -inset-y-24" />
+          <div className="relative overflow-hidden rounded-[24px] border border-white bg-[#ecf2ec] shadow-[0_40px_80px_-44px_rgb(32_60_45_/_0.45)]">
             <LoopVideo
               webm={SITE.proofLoop.webm}
               mp4={SITE.proofLoop.mp4}
@@ -104,14 +107,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p>{h.pillarsLede}</p>
           </div>
 
-          <div className="grid gap-20">
+          <div className="relative grid gap-20">
+            <ProofThread count={h.pillars.length} />
             {h.pillars.map((p, i) => (
               <div
                 key={p.title}
                 className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]"
               >
                 {/* Une rangée sur deux inverse l'ordre : le rythme alterné de la référence. */}
-                <div className={i % 2 === 1 ? "md:order-2" : ""}>
+                <div className={i % 2 === 1 ? "md:order-2" : ""} data-reveal={i % 2 === 1 ? "end" : "start"}>
                   <h3 className="h-block">{p.title}</h3>
                   <p className="mt-4 text-[18px] leading-[1.6] text-body">{p.desc}</p>
                   <ul className="list-check mt-6 gap-3.5">
@@ -125,21 +129,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     {p.link.label}
                   </Link>
                 </div>
-                {illustration(p.illustration) ? (
-                  <Scene
-                    scene={illustration(p.illustration)!}
-                    sizes="(max-width: 768px) 100vw, 580px"
-                    className={`overflow-hidden rounded-2xl ${i % 2 === 1 ? "md:order-1" : ""}`}
-                  />
-                ) : (
-                  <FeatureComposition
-                    kind={p.mockup}
-                    locale={l}
-                    tone={p.tone}
-                    minHeight={420}
-                    className={i % 2 === 1 ? "md:order-1" : ""}
-                  />
-                )}
+                <div
+                  className={`tilt ${i % 2 === 1 ? "md:order-1" : ""}`}
+                  data-tilt
+                  data-reveal={i % 2 === 1 ? "start" : "end"}
+                >
+                  {illustration(p.illustration) ? (
+                    <Scene
+                      scene={illustration(p.illustration)!}
+                      sizes="(max-width: 768px) 100vw, 580px"
+                      className="overflow-hidden rounded-2xl"
+                    />
+                  ) : (
+                    <FeatureComposition kind={p.mockup} locale={l} tone={p.tone} minHeight={420} />
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -189,6 +193,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <RoleTabs locale={l} roles={h.roles} />
         </section>
       </div>
+
+      {/* ── 9 bis · En situation : une courte vidéo par métier (dès que les vidéos existent) ── */}
+      {h.stories && h.stories.items.length > 0 && (
+        <section className="shell section-pad">
+          <div className="section-head">
+            <span className="kicker">{h.stories.kicker}</span>
+            <h2 className="h-section">{h.stories.title}</h2>
+            <p>{h.stories.lede}</p>
+          </div>
+          <StoryWall stories={h.stories} locale={l} />
+        </section>
+      )}
 
       {/* ── 10 · Pourquoi SyndicUp : trois cartes à pastille ──────────────── */}
       <section className="shell section-pad">
@@ -260,7 +276,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <span className="mono text-[11px] tracking-[0.06em] text-soft" dir="ltr">{h.honestPilot.start}</span>
                   <span className="mono text-[11px] tracking-[0.06em] font-bold text-action-deep" dir="ltr">{h.honestPilot.end}</span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white">
+                <div className="grow-bar mt-2 h-1.5 overflow-hidden rounded-full bg-white" data-watch>
                   <span className="block h-full rounded-full bg-action" style={{ width: `${h.honestPilot.progress}%` }} />
                 </div>
               </div>
@@ -318,7 +334,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
           </div>
 
-          <div className="grid gap-3">
+          <div className="grid gap-3" data-reveal-children>
             {h.timeline.map((step) => (
               <div
                 key={step.when}
@@ -362,13 +378,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 className="h-section">{h.portfolioTitle}</h2>
           <p>{h.portfolioLede}</p>
         </div>
-        <PortfolioCarousel
-          cards={h.portfolio}
-          locale={l}
-          prevLabel={h.portfolioPrev}
-          nextLabel={h.portfolioNext}
-          slideLabel={h.portfolioSlide}
-        />
+        <div data-reveal="fade">
+          <PortfolioCarousel
+            cards={h.portfolio}
+            locale={l}
+            prevLabel={h.portfolioPrev}
+            nextLabel={h.portfolioNext}
+            slideLabel={h.portfolioSlide}
+          />
+        </div>
       </section>
 
       {/* ── 14 · Écosystème : le texte au centre, les logos en nid d'abeille ── */}
@@ -377,7 +395,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr_1fr]">
             <LogoHive tiles={h.ecosystem.slice(0, 3)} className="hidden lg:flex" />
 
-            <div className="mx-auto max-w-[520px] text-center">
+            <div className="mx-auto max-w-[520px] text-center" data-reveal>
               <span className="kicker">{h.ecosystemKicker}</span>
               <h2 className="h-section mt-4">{h.ecosystemTitle}</h2>
               <p className="mt-4 text-[19px] leading-[1.55] text-body">{h.ecosystemNote}</p>
@@ -411,11 +429,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           fill
           sizes="100vw"
           quality={95}
-          className="object-cover object-[60%_45%]"
+          data-parallax="0.12"
+          className="parallax-cover object-cover object-[60%_45%]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(14_16_20_/_0.72)_0%,rgb(14_16_20_/_0.5)_40%,rgb(14_16_20_/_0.85)_100%)]" />
         <div className="shell relative py-28 lg:py-36">
-          <div className="max-w-[640px]">
+          <div className="max-w-[640px]" data-reveal>
             <span className="kicker !text-lime">{h.trustKicker}</span>
             <h2 className="mt-4 text-balance text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.06] tracking-[-0.025em] text-white">
               {h.trustTitle}
@@ -425,11 +444,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {h.trustCta}
             </Link>
           </div>
-          <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-children>
             {h.trust.map((t) => (
               <li
                 key={t.k}
-                className="rounded-[20px] border border-white/15 bg-white/[0.08] p-6 backdrop-blur-xl"
+                className="rounded-[20px] border border-white/15 bg-white/[0.08] p-6 backdrop-blur-xl transition-[border-color,background-color,translate] duration-500 hover:-translate-y-1 hover:border-lime/60 hover:bg-white/[0.13]"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime text-ink">
                   <SecurityIcon name={t.icon} size={20} />
@@ -454,7 +473,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div
               key={p.name}
               className={`card card-lift flex flex-col px-8 py-9 ${
-                p.featured ? "border-vivid/40 ring-1 ring-vivid/30" : ""
+                p.featured ? "ring-live border-vivid/40" : ""
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -464,7 +483,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 )}
               </div>
               <p className="tnum mt-5 text-[40px] font-bold leading-none text-ink">
-                {p.amount}
+                <span data-count>{p.amount}</span>
                 <span className="block text-[13.5px] font-semibold text-soft">{p.unit}</span>
               </p>
               <p className="mt-3 text-[15px] leading-[1.5] text-body">{p.note}</p>
@@ -491,7 +510,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <div className="border-t border-rule bg-white">
         <section className="shell section-pad">
           <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
-            <div>
+            <div data-reveal="start">
               <span className="kicker">{h.importKicker}</span>
               <h2 className="h-section mt-4">{h.importTitle}</h2>
               <p className="mt-4 max-w-[520px] text-[18px] leading-[1.6] text-body">{h.importBody}</p>
@@ -507,11 +526,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
             {illustration("import") && (
-              <Scene
-                scene={illustration("import")!}
-                sizes="(max-width: 768px) 100vw, 520px"
-                className="mx-auto w-full max-w-[520px] !rounded-none"
-              />
+              <div data-reveal="end">
+                <Scene
+                  scene={illustration("import")!}
+                  sizes="(max-width: 768px) 100vw, 520px"
+                  className="mx-auto w-full max-w-[520px] !rounded-none"
+                />
+              </div>
             )}
           </div>
         </section>
@@ -530,7 +551,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             searchPlaceholder={h.faqSearchPlaceholder}
             noResult={h.faqNoResult}
           />
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 rounded-2xl bg-action-tint px-6 py-6 sm:px-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 rounded-2xl bg-action-tint px-6 py-6 sm:px-8" data-reveal="scale">
             <DariMotion clip="think" size={128} className="-my-6" />
             <div className="min-w-[220px] flex-1">
               <p className="text-[19px] font-bold text-ink">{h.faqStillTitle}</p>

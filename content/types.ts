@@ -200,6 +200,48 @@ export interface HeroFold {
     animWebp: string;
     label: string;
   };
+  /** Notifications du produit qui passent autour du film (ordinateur seulement, décoratives). */
+  chips?: HeroChip[];
+}
+
+/** Une notification du fold : pictogramme, événement, détail chiffré de la résidence de démonstration. */
+export interface HeroChip {
+  icon: "check" | "review" | "sms" | "assembly" | "bank";
+  tone: "sage" | "sand" | "tosca" | "lilac";
+  title: string;
+  meta: string;
+}
+
+/**
+ * « En situation » : une courte vidéo verticale (9:16) par métier. Ce sont des
+ * mises en scène tournées pour SyndicUp, jamais des témoignages de clients :
+ * la section le dit (`note`).
+ */
+export interface Story {
+  id: string;
+  mp4: string;
+  webm?: string;
+  poster: string;
+  /** Le métier montré : « Copropriétaire », « Syndic bénévole »… */
+  role: string;
+  /** La phrase posée sur la vidéo. */
+  line: string;
+  /** Ce que le produit affiche à ce moment-là : libellé + valeur. */
+  proof: { label: string; value: string };
+  href: string;
+  linkLabel: string;
+}
+
+export interface StoriesBlock {
+  kicker: string;
+  title: string;
+  lede: string;
+  /** Mention sous la section : mise en scène, images générées par IA. */
+  note: string;
+  soundOn: string;
+  soundOff: string;
+  play: string;
+  items: Story[];
 }
 
 /** Trio « conformité intégrée » : trois blocs alternés sous fond sombre. */
@@ -472,6 +514,8 @@ export interface SiteContent {
     /** Carrousel du fold : un fold complet par diapositive, en boucle. */
     /** Le fold vivant, en ligne. */
     hero: HeroFold;
+    /** « En situation » : le mur de vidéos par métier. Sans vidéo, la section ne s'affiche pas. */
+    stories?: StoriesBlock;
     /** Les anciennes diapositives du fold (carrousel retiré le 15 oct. 2026). Conservées pour leurs cartes. */
     heroSlides: HeroSlide[];
 
