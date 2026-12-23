@@ -62,32 +62,40 @@ export function LoopVideo({
         });
       }
     };
-    // Au moins 30 % de la vidéo à l'écran (au-dessus du seuil de l'observateur).
-    const inView = () => {
-      const r = v.getBoundingClientRect();
-      const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-      return r.height > 0 && visible / r.height >= 0.3;
-    };
+    // « À l'écran » = ce que dit l'observateur, qui tient compte des cadres qui
+    // rognent (ruban qui défile, carrousel) : une carte sortie par le côté n'est
+    // pas à l'écran, même si elle est à la bonne hauteur.
+    let onScreen = false;
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && document.visibilityState === "visible") play();
+        onScreen = !!entry?.isIntersecting;
+        if (onScreen && document.visibilityState === "visible") play();
         else v.pause();
       },
       { threshold: 0.15 },
     );
     io.observe(v);
     const onVisible = () => {
-      if (document.visibilityState === "visible" && inView()) play();
+      if (document.visibilityState === "visible" && onScreen) play();
     };
     document.addEventListener("visibilitychange", onVisible);
 
     // Filet de sécurité : certains navigateurs ne rejettent pas la promesse
-    // mais laissent la vidéo à l'arrêt. Si, 2,5 s après son arrivée à l'écran,
-    // elle n'a toujours pas avancé, on passe à l'image animée.
+    // mais laissent la vidéo à l'arrêt. Si elle est à l'écran, chargée, et
+    // qu'elle n'a toujours pas avancé à deux contrôles de suite (2,5 s
+    // d'écart), on passe à l'image animée.
+    let stuck = 0;
     const check = window.setInterval(() => {
-      if (cancelled || document.visibilityState !== "visible" || !inView()) return;
-      if (v.paused && v.currentTime === 0 && v.readyState >= 2) setBlocked(true);
+      if (cancelled || document.visibilityState !== "visible" || !onScreen) {
+        stuck = 0;
+        return;
+      }
+      if (v.paused && v.currentTime === 0 && v.readyState >= 2) {
+        stuck += 1;
+        if (stuck >= 2) setBlocked(true);
+        else play();
+      } else stuck = 0;
     }, 2500);
 
     return () => {
