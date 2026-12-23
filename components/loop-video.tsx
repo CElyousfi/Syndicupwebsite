@@ -27,7 +27,8 @@ export function LoopVideo({
   className = "",
   preload = "metadata",
 }: {
-  webm: string;
+  /** Secours WebM, facultatif : le MP4 (H.264) est lu partout. */
+  webm?: string;
   mp4: string;
   poster: string;
   /** La même boucle en image animée, pour les navigateurs qui bloquent la vidéo. */
@@ -123,7 +124,7 @@ export function LoopVideo({
     >
       {/* MP4 d'abord : lu partout, iPhone compris. WebM ensuite, en secours. */}
       <source src={mp4} type="video/mp4" />
-      <source src={webm} type="video/webm" />
+      {webm && <source src={webm} type="video/webm" />}
     </video>
   );
 }

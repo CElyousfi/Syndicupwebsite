@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { SceneClip } from "@/components/scene-clip";
 import { useDragMarquee } from "@/components/use-drag-marquee";
+import type { Scene } from "@/content/scenes";
 import type { Stat } from "@/content/types";
 
 /**
@@ -32,7 +34,7 @@ const SCRIBBLE =
 
 const SCRIBBLE_FLIP = ["", "scale(-1 1) translate(-256 0)", "rotate(180 128 128)", "scale(1 -1) translate(0 -256)", ""] as const;
 
-type Photo = { image: string; alt: string };
+type Photo = { image: string; alt: string; scene?: Scene };
 type Card = { kind: "photo"; photo: Photo } | { kind: "stat"; stat: Stat; index: number };
 
 /** Deux photos, un chiffre, deux photos, un chiffre… les photos tournent. */
@@ -68,15 +70,22 @@ export function ProofRibbon({ stats, photos }: { stats: Stat[]; photos: Photo[] 
             key={`p-${i}`}
             className="relative h-[256px] w-[256px] shrink-0 overflow-hidden rounded-[22px] bg-ground-dim"
           >
-            <Image
-              src={card.photo.image}
-              alt={duplicate ? "" : card.photo.alt}
-              fill
-              sizes="512px"
-              quality={95}
-              draggable={false}
-              className="object-cover"
-            />
+            {card.photo.scene?.clip ? (
+              // Scène peinte : elle tourne sur fond blanc, cadrée sur son sujet.
+              <div className="ribbon-scene absolute inset-0 bg-white">
+                <SceneClip scene={card.photo.scene} />
+              </div>
+            ) : (
+              <Image
+                src={card.photo.image}
+                alt={duplicate ? "" : card.photo.alt}
+                fill
+                sizes="512px"
+                quality={95}
+                draggable={false}
+                className="object-cover"
+              />
+            )}
           </div>
         ) : (
           <div

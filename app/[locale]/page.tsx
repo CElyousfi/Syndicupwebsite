@@ -220,7 +220,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Scene
                   scene={illustration(card.illustration)!}
                   sizes="(max-width: 768px) 100vw, 320px"
-                  className="mx-auto max-w-[260px]"
+                  className="mx-auto max-w-[300px]"
+                  hoverScope=".card"
                 />
               ) : (
                 <span className={`icon-tile ${ICON_TONE[card.tone]}`}>
@@ -313,8 +314,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {illustration("support") && (
               <Scene
                 scene={illustration("support")!}
-                sizes="320px"
-                className="mx-auto w-full max-w-[320px] !rounded-none"
+                sizes="420px"
+                className="mx-auto w-full max-w-[420px] !rounded-none"
               />
             )}
             <div className="mt-6 grid gap-2.5">
@@ -529,8 +530,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div data-reveal="end">
                 <Scene
                   scene={illustration("import")!}
-                  sizes="(max-width: 768px) 100vw, 520px"
-                  className="mx-auto w-full max-w-[520px] !rounded-none"
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="mx-auto w-full max-w-[600px] !rounded-none"
                 />
               </div>
             )}

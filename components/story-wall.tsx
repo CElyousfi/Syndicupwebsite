@@ -1,33 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import type { StoriesBlock } from "@/content/types";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { StoriesBlock, Story } from "@/content/types";
 import { href, type Locale } from "@/lib/i18n";
 
 /**
- * « En situation » : un mur de courtes vidéos verticales, une par métier.
+ * « En situation » : un mur de courts films verticaux, un par métier.
  *
- * Chaque carte joue sa vidéo en silence — au survol sur ordinateur, dès
- * qu'elle est bien à l'écran sur téléphone (une seule à la fois) — avec la
- * barre de progression d'une story. Un bouton rend le son de la carte et le
- * coupe sur les autres. Par-dessus la vidéo, en HTML : le métier, la phrase,
- * et ce que le produit affiche à ce moment-là — net et lisible quelle que
- * soit la vidéo.
+ * Sur le mur, chaque carte est muette : elle joue au survol (ordinateur) ou
+ * quand elle est bien à l'écran (téléphone, une seule à la fois), avec la
+ * barre de progression d'une story. Un clic ouvre le film dans un lecteur :
+ * le son, les sous-titres posés en HTML (nets, calés sur la voix), une barre
+ * de lecture, ce que le produit affiche à ce moment-là et le lien vers la page
+ * du métier.
  *
- * Si le navigateur refuse la lecture automatique (iPhone en économie
- * d'énergie), la carte garde son affiche et montre un bouton lecture : un
- * toucher lance alors la vidéo, ce que le navigateur autorise toujours.
- *
- * Ce sont des mises en scène, pas des témoignages : `stories.note` le dit
- * sous la section.
+ * Ce sont des mises en scène, pas des témoignages : `stories.note` le dit sous
+ * la section, et le lecteur le rappelle.
  */
 export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: Locale }) {
   const [active, setActive] = useState<string | null>(null);
-  const [sound, setSound] = useState<string | null>(null);
-  const [blocked, setBlocked] = useState(false);
+  const [open, setOpen] = useState<Story | null>(null);
   const videos = useRef(new Map<string, HTMLVideoElement>());
   const cards = useRef(new Map<string, HTMLElement>());
+  const opener = useRef<HTMLElement | null>(null);
 
   // Téléphone et tablette : la carte la plus à l'écran joue, les autres s'arrêtent.
   useEffect(() => {
@@ -53,23 +49,18 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
     return () => io.disconnect();
   }, []);
 
-  // Une seule vidéo tourne : celle de la carte active.
+  // Une seule carte tourne à la fois — et aucune quand le lecteur est ouvert.
   useEffect(() => {
     videos.current.forEach((v, id) => {
-      if (id === active) {
-        v.muted = sound !== id;
+      if (id === active && !open) {
+        v.muted = true;
         const p = v.play();
-        if (p && typeof p.catch === "function") {
-          p.catch((err: unknown) => {
-            if (err instanceof DOMException && err.name === "NotAllowedError") setBlocked(true);
-          });
-        }
+        if (p && typeof p.catch === "function") p.catch(() => undefined);
       } else {
         v.pause();
-        v.muted = true;
       }
     });
-  }, [active, sound]);
+  }, [active, open]);
 
   const onTime = (id: string) => (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const v = e.currentTarget;
@@ -77,118 +68,286 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
     if (card && v.duration > 0) card.style.setProperty("--p", (v.currentTime / v.duration).toFixed(3));
   };
 
+  const close = useCallback(() => {
+    setOpen(null);
+    opener.current?.focus();
+  }, []);
+
   return (
     <div>
-      <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:grid lg:snap-none lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden" data-reveal-children>
-        {stories.items.map((s) => {
-          const playing = active === s.id;
-          const audible = sound === s.id && playing;
-          return (
-            <li key={s.id} className="w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-auto lg:max-w-none">
-              <article
+      <ul
+        className="story-wall -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:grid lg:snap-none lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        data-reveal-children
+      >
+        {stories.items.map((s) => (
+          <li key={s.id} className="w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-auto lg:max-w-none">
+            <button
+              type="button"
+              ref={(el) => {
+                if (el) cards.current.set(s.id, el);
+                else cards.current.delete(s.id);
+              }}
+              data-story={s.id}
+              className="story-card group block w-full cursor-pointer border-0 p-0 text-start"
+              aria-label={`${stories.play} — ${s.role} : ${s.title}`}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(s.id)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setActive((a) => (a === s.id ? null : a))}
+              onClick={(e) => {
+                opener.current = e.currentTarget;
+                setOpen(s);
+              }}
+            >
+              <video
                 ref={(el) => {
-                  if (el) cards.current.set(s.id, el);
-                  else cards.current.delete(s.id);
+                  if (el) videos.current.set(s.id, el);
+                  else videos.current.delete(s.id);
                 }}
-                data-story={s.id}
-                className="story-card"
-                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(s.id)}
-                onPointerLeave={(e) => {
-                  if (e.pointerType !== "mouse") return;
-                  setActive((a) => (a === s.id ? null : a));
-                  setSound((x) => (x === s.id ? null : x));
-                }}
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={s.poster}
+                aria-hidden="true"
+                tabIndex={-1}
+                disablePictureInPicture
+                disableRemotePlayback
+                onTimeUpdate={onTime(s.id)}
+                className="loop-video"
               >
-                <video
-                  ref={(el) => {
-                    if (el) videos.current.set(s.id, el);
-                    else videos.current.delete(s.id);
-                  }}
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  poster={s.poster}
-                  aria-label={`${s.role} — ${s.line}`}
-                  disablePictureInPicture
-                  disableRemotePlayback
-                  onTimeUpdate={onTime(s.id)}
-                  className="loop-video"
-                >
-                  <source src={s.mp4} type="video/mp4" />
-                  {s.webm && <source src={s.webm} type="video/webm" />}
-                </video>
-                <span className="story-shade" />
-                <span className="story-bar" aria-hidden="true">
-                  <span />
-                </span>
-
-                {/* En haut : le métier, et le son. */}
-                <div className="absolute inset-x-4 top-6 flex items-center justify-between gap-3">
-                  <span className="rounded-full bg-white/[0.16] px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                    {s.role}
-                  </span>
-                  <button
-                    type="button"
-                    aria-pressed={audible}
-                    aria-label={audible ? stories.soundOff : stories.soundOn}
-                    onClick={() => {
-                      setActive(s.id);
-                      setSound((x) => (x === s.id ? null : s.id));
-                    }}
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-white/[0.16] text-white backdrop-blur-md transition-colors hover:bg-white/[0.3]"
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" fill="currentColor" fillOpacity="0.2" />
-                      {audible ? <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /> : <path d="m16 9.5 5 5m0-5-5 5" />}
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Lecture refusée par le navigateur : un toucher la lance. */}
-                {blocked && !playing && (
-                  <button
-                    type="button"
-                    aria-label={stories.play}
-                    onClick={() => setActive(s.id)}
-                    className="absolute start-1/2 top-1/2 inline-flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-white/90 text-ink shadow-[var(--shadow-pop)] rtl:translate-x-1/2"
-                  >
-                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
-                    </svg>
-                  </button>
-                )}
-
-                {/* En bas : la phrase, puis ce que le produit affiche. */}
-                <div className="absolute inset-x-4 bottom-4">
-                  <p className="text-balance text-[19px] font-bold leading-[1.22] text-white [text-shadow:0_1px_18px_rgb(0_0_0_/_0.45)]">
-                    {s.line}
-                  </p>
-                  <Link
-                    href={href(locale, s.href)}
-                    className="mt-3.5 flex items-center gap-3 rounded-2xl bg-white/95 px-3.5 py-3 shadow-[var(--shadow-float)] transition-colors hover:bg-white"
-                  >
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lime text-ink">
-                      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m6 12.5 4 4 8-9" />
-                      </svg>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="mono block truncate text-[10.5px] tracking-[0.04em] text-soft">{s.proof.label}</span>
-                      <span className="block truncate text-[14px] font-bold leading-[1.25] text-ink">{s.proof.value}</span>
-                    </span>
-                    <span className="sr-only">{s.linkLabel}</span>
-                    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0 text-action-deep rtl:-scale-x-100">
-                      <path d="M3.125 10h13.75M11.25 4.375 16.875 10l-5.625 5.625" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </Link>
-                </div>
-              </article>
-            </li>
-          );
-        })}
+                <source src={s.mp4} type="video/mp4" />
+                {s.webm && <source src={s.webm} type="video/webm" />}
+              </video>
+              <span className="story-shade" />
+              <span className="story-bar" aria-hidden="true">
+                <span />
+              </span>
+              <span className="absolute start-4 top-6 rounded-full bg-white/[0.18] px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
+                {s.place}
+              </span>
+              <span className="story-play" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+            <p className="mt-4 text-[13px] font-semibold text-action-deep">{s.role}</p>
+            <p className="mt-1 text-balance text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-ink">{s.title}</p>
+          </li>
+        ))}
       </ul>
-      <p className="mt-6 text-center text-[13px] leading-[1.5] text-soft">{stories.note}</p>
+      <p className="mt-9 text-center text-[13px] leading-[1.5] text-soft">{stories.note}</p>
+
+      {open && <StoryPlayer story={open} stories={stories} locale={locale} onClose={close} />}
+    </div>
+  );
+}
+
+const fmt = (t: number) => {
+  const s = Math.max(0, Math.floor(t));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+/** Le lecteur : le film avec le son, ses sous-titres, sa barre de lecture et la sortie vers la page du métier. */
+function StoryPlayer({
+  story,
+  stories,
+  locale,
+  onClose,
+}: {
+  story: Story;
+  stories: StoriesBlock;
+  locale: Locale;
+  onClose: () => void;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(story.duration);
+
+  // Ouverture : on verrouille la page, on donne le focus, on lance le film avec le son.
+  useEffect(() => {
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    closeBtn.current?.focus();
+    const v = video.current;
+    if (v) {
+      v.muted = false;
+      const p = v.play();
+      if (p && typeof p.catch === "function") {
+        // Son refusé sans geste (rare ici, le clic vient d'avoir lieu) : on joue muet.
+        p.catch(() => {
+          v.muted = true;
+          setMuted(true);
+          v.play().catch(() => undefined);
+        });
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === " " && document.activeElement?.tagName !== "BUTTON") {
+        e.preventDefault();
+        toggle();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Horloge fine pendant la lecture : les sous-titres suivent la voix au dixième de seconde.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      const v = video.current;
+      if (v) setTime(v.currentTime);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => undefined);
+    else v.pause();
+  };
+  const seek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const v = video.current;
+    if (!v) return;
+    v.currentTime = Number(e.target.value);
+    setTime(v.currentTime);
+  };
+
+  const cue = story.captions.find((c) => time >= c.from && time < c.to);
+  const progress = duration > 0 ? Math.min(1, time / duration) : 0;
+
+  return (
+    <div
+      className="story-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${story.role} — ${story.title}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="story-sheet">
+        <div className="story-stage" data-caption={story.captionStyle}>
+          <video
+            ref={video}
+            playsInline
+            preload="auto"
+            poster={story.poster}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)}
+            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || story.duration)}
+            onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+            onClick={toggle}
+            className="loop-video"
+          >
+            <source src={story.mp4} type="video/mp4" />
+            {story.webm && <source src={story.webm} type="video/webm" />}
+          </video>
+
+          <button ref={closeBtn} type="button" onClick={onClose} aria-label={stories.close} className="story-close">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          {!playing && (
+            <button type="button" onClick={toggle} aria-label={stories.play} className="story-big-play">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+              </svg>
+            </button>
+          )}
+
+          {/* Les sous-titres : en HTML, donc nets à toutes les tailles. */}
+          <p className="story-caption" aria-live="off">
+            {cue && <span key={cue.from}>{cue.text}</span>}
+          </p>
+        </div>
+
+        <div className="story-panel">
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={toggle} aria-label={playing ? stories.pause : stories.play} className="story-ctl">
+              {playing ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+                </svg>
+              )}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={duration || story.duration}
+              step={0.05}
+              value={time}
+              onChange={seek}
+              aria-label={stories.seek}
+              className="story-range"
+              style={{ "--p": progress } as React.CSSProperties}
+            />
+            <span className="tnum mono shrink-0 text-[11.5px] text-soft" dir="ltr">
+              {fmt(time)} / {fmt(duration || story.duration)}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const v = video.current;
+                if (!v) return;
+                v.muted = !v.muted;
+                setMuted(v.muted);
+              }}
+              aria-pressed={!muted}
+              aria-label={muted ? stories.soundOn : stories.soundOff}
+              className="story-ctl"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" fill="currentColor" fillOpacity="0.2" />
+                {muted ? <path d="m16 9.5 5 5m0-5-5 5" /> : <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />}
+              </svg>
+            </button>
+          </div>
+
+          <div className="mt-4 flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[12.5px] font-semibold text-action-deep">{story.role}</p>
+              <p className="mt-0.5 text-balance text-[20px] font-bold leading-[1.2] tracking-[-0.02em] text-ink">{story.title}</p>
+            </div>
+            <Link href={href(locale, story.href)} className="btn btn-sm btn-dark shrink-0" onClick={onClose}>
+              {story.linkLabel}
+            </Link>
+          </div>
+
+          {/* Ce que le produit affiche à ce moment-là. */}
+          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-action-tint px-3.5 py-3">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lime text-ink">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m6 12.5 4 4 8-9" />
+              </svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="mono block text-[10.5px] tracking-[0.04em] text-soft">{story.proof.label}</span>
+              <span className="block text-[14px] font-bold leading-[1.3] text-ink">{story.proof.value}</span>
+            </span>
+          </div>
+          <p className="mt-3 text-[11.5px] leading-[1.45] text-faint">{stories.note}</p>
+        </div>
+      </div>
     </div>
   );
 }

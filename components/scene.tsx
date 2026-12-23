@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SceneClip } from "@/components/scene-clip";
 import type { Scene as SceneData } from "@/content/scenes";
 
 /**
@@ -10,7 +11,8 @@ import type { Scene as SceneData } from "@/content/scenes";
  *   l'image (#f4f3ef) : la scène semble posée sur une tuile teintée. C'est
  *   le rendu à l'intérieur des cartes, blanches ou sombres.
  *
- * La taille vient de la scène elle-même.
+ * La taille vient de la scène elle-même. Une scène qui a son `clip` (les
+ * scènes peintes) s'anime : voir components/scene-clip.tsx.
  */
 export function Scene({
   scene,
@@ -19,6 +21,7 @@ export function Scene({
   priority = false,
   aspect,
   className = "",
+  hoverScope,
 }: {
   scene: SceneData;
   variant?: "frameless" | "boxed";
@@ -27,7 +30,17 @@ export function Scene({
   /** Cadre imposé (ex. "16 / 10") : l'image y tient entière, centrée — pour aligner des cartes. */
   aspect?: string;
   className?: string;
+  /** Parent dont le survol rejoue la scène animée (ex. ".card"). */
+  hoverScope?: string;
 }) {
+  if (scene.clip && !aspect) {
+    // Les scènes peintes se fondent dans le blanc : pas de coins, pas de cadre.
+    return (
+      <div className={`scene-painted ${className}`}>
+        <SceneClip scene={scene} hoverScope={hoverScope} />
+      </div>
+    );
+  }
   if (aspect) {
     return (
       <div className={`relative overflow-hidden bg-white ${className}`} style={{ aspectRatio: aspect }}>

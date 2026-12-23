@@ -16,7 +16,83 @@ export interface Scene {
   alt: string;
   width: number;
   height: number;
+  /** La même scène en mouvement, quand elle existe : `src` en est alors la première image. */
+  clip?: SceneClip;
 }
+
+/**
+ * Une scène peinte qui s'anime (5 s, muette).
+ *
+ * - `once` : joue une fois à son arrivée à l'écran, s'arrête sur sa dernière
+ *   image, et se rejoue au survol. Pour les visuels qu'on regarde un par un
+ *   (les 4 métiers, les 3 raisons).
+ * - `loop` : tourne tant qu'elle est à l'écran, sans couture. Elle a alors sa
+ *   version image animée, pour les navigateurs qui refusent la lecture
+ *   automatique (règle des boucles : components/loop-video.tsx).
+ */
+export interface SceneClip {
+  mode: "once" | "loop";
+  mp4: string;
+  animAvif?: string;
+  animWebp?: string;
+}
+
+/**
+ * Les scènes peintes (déc. 2026) : même main que l'illustration du fold, mêmes
+ * personnages, même immeuble. Générées puis animées à partir de l'affiche du
+ * fold. Les affiches (.jpg) sont dans le dépôt ; les vidéos et les images
+ * animées sont posées dans /media/v2 au moment du build (scripts/fetch-media.mjs).
+ */
+const MEDIA = "/media/v2";
+
+function painted(
+  name: string,
+  alt: string,
+  size: { width: number; height: number },
+  mode: SceneClip["mode"],
+): Scene {
+  const src = `${MEDIA}/scene-${name}.jpg`;
+  if (mode === "loop") {
+    return {
+      src,
+      alt,
+      ...size,
+      clip: {
+        mode,
+        mp4: `${MEDIA}/scene-${name}-loop.mp4`,
+        animAvif: `${MEDIA}/scene-${name}-loop-anim.avif`,
+        animWebp: `${MEDIA}/scene-${name}-loop-anim.webp`,
+      },
+    };
+  }
+  return { src, alt, ...size, clip: { mode, mp4: `${MEDIA}/scene-${name}.mp4` } };
+}
+
+const WIDE = { width: 960, height: 720 };
+const SQUARE = { width: 720, height: 720 };
+
+/** Les scènes peintes réutilisables hors de l'accueil (menus, ruban, pages intérieures). */
+export const PAINTED = {
+  benevole: painted("role-benevole", "Un syndic bénévole referme son classeur, Dari à son épaule", WIDE, "once"),
+  cabinet: painted("role-cabinet", "Une directrice de cabinet devant les maquettes de ses résidences", WIDE, "once"),
+  resident: painted("role-resident", "Une copropriétaire détendue sur son balcon, téléphone en main, Dari à côté d'elle", WIDE, "once"),
+  gardien: painted("role-gardien", "Le gardien photographie une fuite près de l'ascenseur", WIDE, "once"),
+  proof: painted("why-proof", "Un tampon pose un sceau vert sur une page du registre", SQUARE, "once"),
+  cloison: painted("why-cloison", "Une main pose un cadenas sur une pile de dossiers, à l'écart des autres", SQUARE, "once"),
+  prix: painted("why-prix", "Une pièce dans une main ouverte, devant des mains levées", SQUARE, "once"),
+  ag: painted("ag", "Une assemblée générale : les copropriétaires votent, main levée ou téléphone en main", WIDE, "loop"),
+  emmenagement: painted("emmenagement", "Un jeune couple arrive avec ses cartons, le gardien lui tend la clé", WIDE, "loop"),
+  support: painted("support", "Une conseillère au casque répond sur son téléphone", WIDE, "loop"),
+  import: painted("import", "Des feuilles de tableur en vrac deviennent, avec Dari, des dossiers rangés", WIDE, "loop"),
+  // Les mêmes scènes en boucle, pour le ruban et les menus.
+  benevoleLoop: painted("role-benevole", "Un syndic bénévole referme son classeur, Dari à son épaule", WIDE, "loop"),
+  cabinetLoop: painted("role-cabinet", "Une directrice de cabinet devant les maquettes de ses résidences", WIDE, "loop"),
+  residentLoop: painted("role-resident", "Une copropriétaire détendue sur son balcon, téléphone en main, Dari à côté d'elle", WIDE, "loop"),
+  gardienLoop: painted("role-gardien", "Le gardien photographie une fuite près de l'ascenseur", WIDE, "loop"),
+  proofLoop: painted("why-proof", "Un tampon pose un sceau vert sur une page du registre", SQUARE, "loop"),
+  cloisonLoop: painted("why-cloison", "Une main pose un cadenas sur une pile de dossiers, à l'écart des autres", SQUARE, "loop"),
+  prixLoop: painted("why-prix", "Une pièce dans une main ouverte, devant des mains levées", SQUARE, "loop"),
+} as const satisfies Record<string, Scene>;
 
 export const SCENES = {
   dashboard: {
@@ -128,12 +204,7 @@ export const ILLUSTRATIONS: Partial<Record<IllustrationKey, Scene>> = {
     width: 2906,
     height: 1472,
   },
-  "import": {
-    src: "/images/accueil/import.png",
-    alt: "Un tableur poussé dans une fente verte, d'où sortent des fiches validées",
-    width: 1100,
-    height: 926,
-  },
+  "import": PAINTED.import,
   "pillar-ag": {
     src: "/images/accueil/pillar-ag.jpg",
     alt: "Vote du point 3 en assemblée : le curseur choisit « Voter pour », quorum atteint",
@@ -158,54 +229,14 @@ export const ILLUSTRATIONS: Partial<Record<IllustrationKey, Scene>> = {
     width: 2624,
     height: 1632,
   },
-  "role-benevole": {
-    src: "/images/accueil/role-benevole.png",
-    alt: "Un syndic bénévole, détendu, ordinateur sur les genoux",
-    width: 673,
-    height: 732,
-  },
-  "role-cabinet": {
-    src: "/images/accueil/role-cabinet.png",
-    alt: "Une directrice de cabinet, tablette sous le bras",
-    width: 1100,
-    height: 1238,
-  },
-  "role-gardien": {
-    src: "/images/accueil/role-gardien.png",
-    alt: "Un gardien avec sa tablette et son trousseau de clés",
-    width: 1100,
-    height: 1123,
-  },
-  "role-resident": {
-    src: "/images/accueil/role-resident.png",
-    alt: "Une copropriétaire souriante, téléphone à la main",
-    width: 1100,
-    height: 1165,
-  },
-  "support": {
-    src: "/images/accueil/support-dark.svg",
-    alt: "Une conseillère au casque, ordinateur sur les genoux",
-    width: 462,
-    height: 378,
-  },
-  "why-morocco": {
-    src: "/images/accueil/why-morocco.png",
-    alt: "Une main posant un cadenas sur une pile de fiches",
-    width: 1100,
-    height: 1179,
-  },
-  "why-proof": {
-    src: "/images/accueil/why-proof.png",
-    alt: "Une main tenant un document scellé d'un cachet vert",
-    width: 1100,
-    height: 1120,
-  },
-  "why-support": {
-    src: "/images/accueil/why-support.png",
-    alt: "Une main ouverte offrant une pièce marquée zéro",
-    width: 1100,
-    height: 1121,
-  },
+  "role-benevole": PAINTED.benevole,
+  "role-cabinet": PAINTED.cabinet,
+  "role-gardien": PAINTED.gardien,
+  "role-resident": PAINTED.resident,
+  "support": PAINTED.support,
+  "why-morocco": PAINTED.cloison,
+  "why-proof": PAINTED.proof,
+  "why-support": PAINTED.prix,
 };
 
 export function illustration(key: IllustrationKey): Scene | undefined {

@@ -1742,3 +1742,313 @@ html[data-motion] [data-chips="on"] > .hero-chip {
 [dir="rtl"] .story-bar > span {
   transform-origin: 100% 50%;
 }
+
+/* ── Scènes peintes (components/scene-clip.tsx) ───────────────────────────── */
+.scene-painted {
+  background: #fff;
+}
+.scene-painted video,
+.scene-painted img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Dans le ruban : la scène 4:3 remplit la carte carrée, centrée sur son sujet. */
+.ribbon-scene > div,
+.ribbon-scene video,
+.ribbon-scene img {
+  width: 100%;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: cover;
+}
+
+/* ── « En situation » : cartes décalées, bouton lecture, lecteur ──────────── */
+.story-card {
+  display: block;
+}
+@media (min-width: 1024px) {
+  /* Une colonne sur deux descend : le mur respire, comme une planche-contact. */
+  .story-wall > li:nth-child(even) {
+    margin-top: 44px;
+  }
+}
+.story-play {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  height: 52px;
+  width: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-pop);
+  transition:
+    scale 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+.story-play svg {
+  translate: 1px 0;
+}
+.story-card:hover .story-play,
+.story-card:focus-visible .story-play {
+  scale: 1.08;
+  background: var(--color-lime);
+}
+.story-card:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+.story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(14 16 20 / 0.72);
+  backdrop-filter: blur(10px);
+  animation: story-fade 0.25s ease both;
+}
+.story-sheet {
+  display: flex;
+  width: min(400px, 100%);
+  max-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 60px 120px -40px rgb(0 0 0 / 0.6);
+  animation: story-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.story-stage {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100dvh - 32px - 236px);
+  background: var(--color-ink-strong);
+}
+.story-stage video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  object-fit: cover;
+}
+.story-close,
+.story-big-play {
+  position: absolute;
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--color-ink);
+}
+.story-close {
+  inset-inline-end: 14px;
+  top: 14px;
+  height: 38px;
+  width: 38px;
+}
+.story-big-play {
+  left: 50%;
+  top: 50%;
+  height: 72px;
+  width: 72px;
+  translate: -50% -50%;
+  box-shadow: var(--shadow-pop);
+}
+.story-close:hover,
+.story-big-play:hover {
+  background: var(--color-lime);
+}
+.story-panel {
+  flex: 0 0 auto;
+  padding: 14px 18px 16px;
+}
+.story-ctl {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+}
+.story-ctl:hover {
+  background: var(--color-hover);
+}
+.story-range {
+  height: 16px;
+  min-width: 0;
+  flex: 1 1 auto;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+.story-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-action) calc(var(--p, 0) * 100%), var(--color-hairline-strong) 0);
+}
+.story-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-hairline-strong);
+}
+.story-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-action);
+}
+.story-range::-webkit-slider-thumb {
+  height: 14px;
+  width: 14px;
+  margin-top: -5px;
+  appearance: none;
+  border-radius: 999px;
+  background: var(--color-action);
+}
+.story-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-action);
+}
+
+/* Sous-titres : 4 habillages, un par film. */
+.story-caption {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 13%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.story-caption > span {
+  max-width: 100%;
+  text-wrap: balance;
+  animation: story-cue 0.18s ease-out both;
+}
+[data-caption="box"] .story-caption > span {
+  border-radius: 10px;
+  background: #fff;
+  padding: 7px 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+[data-caption="lime"] .story-caption > span {
+  border-radius: 8px;
+  background: var(--color-lime);
+  padding: 6px 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+[data-caption="bold"] .story-caption > span {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow:
+    0 2px 0 rgb(0 0 0 / 0.55),
+    0 0 18px rgb(0 0 0 / 0.55);
+}
+[data-caption="mono"] .story-caption > span {
+  border-radius: 8px;
+  background: rgb(14 16 20 / 0.78);
+  padding: 7px 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+}
+@keyframes story-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes story-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.97;
+  }
+}
+@keyframes story-cue {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-modal,
+  .story-sheet,
+  .story-caption > span {
+    animation: none;
+  }
+}
+
+/* ── Menus : le panneau vivant (components/site-header.tsx) ───────────────── */
+.menu-stage {
+  align-self: flex-start;
+  box-shadow: var(--shadow-float);
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+.menu-stage:hover {
+  translate: 0 -3px;
+  box-shadow: var(--shadow-pop);
+}
+.menu-stage-clip {
+  animation: menu-clip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: #fff;
+}
+.menu-stage-clip video,
+.menu-stage-clip img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+}
+/* Les scènes carrées sont recadrées en 4:3 : le panneau garde une hauteur fixe. */
+.menu-stage-clip > div {
+  aspect-ratio: 4 / 3 !important;
+}
+.menu-link[data-on] {
+  background: var(--color-action-wash, #f2f6f3);
+}
+@keyframes menu-clip-in {
+  from {
+    opacity: 0;
+    scale: 1.03;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-stage-clip {
+    animation: none;
+  }
+}

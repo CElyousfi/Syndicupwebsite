@@ -1,4 +1,4 @@
-import type { IllustrationKey } from "@/content/scenes";
+import type { IllustrationKey, Scene } from "@/content/scenes";
 
 /**
  * Forme du contenu du site. `fr.ts` et `ar.ts` implémentent tous les deux
@@ -222,10 +222,18 @@ export interface Story {
   mp4: string;
   webm?: string;
   poster: string;
+  /** Durée du film, en secondes (affichée avant le chargement). */
+  duration: number;
   /** Le métier montré : « Copropriétaire », « Syndic bénévole »… */
   role: string;
-  /** La phrase posée sur la vidéo. */
-  line: string;
+  /** Le lieu, en pastille sur la carte : « Hall de l'immeuble »… */
+  place: string;
+  /** Le sujet du film, en titre sous la carte : une situation, jamais un avis. */
+  title: string;
+  /** Les sous-titres, calés sur la voix (secondes). */
+  captions: { from: number; to: number; text: string }[];
+  /** L'habillage des sous-titres : un par film, comme s'ils venaient de 4 mains différentes. */
+  captionStyle: "box" | "lime" | "bold" | "mono";
   /** Ce que le produit affiche à ce moment-là : libellé + valeur. */
   proof: { label: string; value: string };
   href: string;
@@ -241,6 +249,9 @@ export interface StoriesBlock {
   soundOn: string;
   soundOff: string;
   play: string;
+  pause: string;
+  close: string;
+  seek: string;
   items: Story[];
 }
 
@@ -497,7 +508,8 @@ export interface SiteContent {
     ticker: { label: string; ariaLabel: string; items: TickerItem[] };
     /** Ruban défilant : ces chiffres alternent avec les photos. */
     stats: Stat[];
-    statPhotos: { image: string; alt: string }[];
+    /** Photos du ruban ; `scene` remplace la photo par une scène peinte qui tourne en boucle. */
+    statPhotos: { image: string; alt: string; scene?: Scene }[];
     /** Film de lancement (65 s), sous la barre de confiance. */
     video: {
       kicker: string;
