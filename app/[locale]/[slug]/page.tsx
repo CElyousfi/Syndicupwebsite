@@ -15,8 +15,8 @@ import {
   StepsRail,
 } from "@/components/page-blocks";
 import { PhotoBand, photoFor } from "@/components/photo-band";
-import { Scene } from "@/components/scene";
-import { sceneFor } from "@/content/scenes";
+import { SceneLive } from "@/components/scene-live";
+import { PAGE_SCENE } from "@/content/scenes";
 import { DETAIL_SLUGS, type DetailSlug } from "@/content/types";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 
@@ -66,6 +66,7 @@ export default async function DetailPage({
   const c = getContent(l);
   const page = c.details[slug];
   const dc = c.detailCommon;
+  const visuals = c.detailVisuals[slug] ?? [];
 
   return (
     <>
@@ -76,7 +77,7 @@ export default async function DetailPage({
         kicker={page.kicker}
         title={page.title}
         lede={page.lede}
-        scene={sceneFor(page.heroMockup)}
+        scene={PAGE_SCENE[slug]}
         email={{
           label: c.cta.emailLabel,
           placeholder: c.cta.emailPlaceholder,
@@ -101,10 +102,10 @@ export default async function DetailPage({
               heading: b.heading,
               body: b.body,
               bullets: b.bullets,
-              visual: sceneFor(b.mockup) ? (
-                <Scene
-                  scene={sceneFor(b.mockup)!}
-                  variant="boxed"
+              visual: visuals[i] ? (
+                <SceneLive
+                  scene={visuals[i].scene}
+                  chips={[visuals[i].chip]}
                   sizes="(max-width: 768px) 100vw, 580px"
                 />
               ) : (

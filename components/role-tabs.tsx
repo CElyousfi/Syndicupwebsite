@@ -84,7 +84,6 @@ export function RoleTabs({ locale, roles }: { locale: Locale; roles: RoleTab[] }
               scene={illustration(role.illustration)!}
               sizes="(max-width: 768px) 100vw, 560px"
               className="overflow-hidden rounded-[20px]"
-              hoverScope=".card"
             />
           ) : (
             <div className="rounded-[20px] border border-hairline bg-hover p-5">

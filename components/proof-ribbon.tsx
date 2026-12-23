@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import { SceneClip } from "@/components/scene-clip";
+import { BrandLine } from "@/components/brand-line";
+import { Cover } from "@/components/cover";
 import { useDragMarquee } from "@/components/use-drag-marquee";
-import type { Scene } from "@/content/scenes";
 import type { Stat } from "@/content/types";
 
 /**
  * Ruban de preuves : des cartes arrondies qui défilent en continu — deux
- * photos, puis une grande carte de couleur qui porte un chiffre du produit.
+ * scènes peintes qui tournent en boucle, puis une grande carte de couleur qui
+ * porte un chiffre du produit.
  * On peut l'attraper à la souris et le tirer dans les deux sens.
  *
  * Chaque carte-chiffre est posée sur une couleur pleine, avec la boucle de
@@ -24,9 +24,9 @@ import type { Stat } from "@/content/types";
  * est retourné d'une carte à l'autre pour ne jamais se répéter à l'identique.
  */
 const STAT_TONES = [
-  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", text: "text-white" },
-  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", text: "text-ink" },
-  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", text: "text-white" },
+  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", glint: "#1b7049", text: "text-white" },
+  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", glint: "#ffffff", text: "text-ink" },
+  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", glint: "#3f6771", text: "text-white" },
 ] as const;
 
 const SCRIBBLE =
@@ -34,7 +34,7 @@ const SCRIBBLE =
 
 const SCRIBBLE_FLIP = ["", "scale(-1 1) translate(-256 0)", "rotate(180 128 128)", "scale(1 -1) translate(0 -256)", ""] as const;
 
-type Photo = { image: string; alt: string; scene?: Scene };
+type Photo = { image: string; alt: string };
 type Card = { kind: "photo"; photo: Photo } | { kind: "stat"; stat: Stat; index: number };
 
 /** Deux photos, un chiffre, deux photos, un chiffre… les photos tournent. */
@@ -70,22 +70,7 @@ export function ProofRibbon({ stats, photos }: { stats: Stat[]; photos: Photo[] 
             key={`p-${i}`}
             className="relative h-[256px] w-[256px] shrink-0 overflow-hidden rounded-[22px] bg-ground-dim"
           >
-            {card.photo.scene?.clip ? (
-              // Scène peinte : elle tourne sur fond blanc, cadrée sur son sujet.
-              <div className="ribbon-scene absolute inset-0 bg-white">
-                <SceneClip scene={card.photo.scene} />
-              </div>
-            ) : (
-              <Image
-                src={card.photo.image}
-                alt={duplicate ? "" : card.photo.alt}
-                fill
-                sizes="512px"
-                quality={95}
-                draggable={false}
-                className="object-cover"
-              />
-            )}
+            <Cover src={card.photo.image} alt={duplicate ? "" : card.photo.alt} sizes="512px" />
           </div>
         ) : (
           <div
@@ -100,13 +85,15 @@ export function ProofRibbon({ stats, photos }: { stats: Stat[]; photos: Photo[] 
                 </linearGradient>
               </defs>
               <rect width="256" height="256" fill={`url(#stat-g-${card.index}-${duplicate ? "b" : "a"})`} />
-              <path
+              <BrandLine
                 d={SCRIBBLE}
                 transform={SCRIBBLE_FLIP[card.index % SCRIBBLE_FLIP.length]}
                 stroke={STAT_TONES[card.index % STAT_TONES.length]!.stroke}
-                strokeWidth="32"
-                strokeLinecap="round"
-                fill="none"
+                strokeWidth={32}
+                glint={STAT_TONES[card.index % STAT_TONES.length]!.glint}
+                glintOpacity={0.6}
+                duration={9 + (card.index % 3) * 2}
+                delay={card.index * 1.7}
               />
             </svg>
             <span className="relative flex items-baseline gap-1.5">

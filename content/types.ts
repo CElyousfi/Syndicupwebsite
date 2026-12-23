@@ -31,9 +31,9 @@ export type CityCard = {
   answer: string;
   href: string;
   linkLabel: string;
+  /** L'affiche d'une ville peinte : elle tourne en boucle dans la carte. */
   image: string;
   alt: string;
-  position: string;
 };
 
 export type DetailSlug = (typeof DETAIL_SLUGS)[number];
@@ -126,6 +126,8 @@ export interface PillarCard {
   mockup: MockupKind;
   /** Illustration propre à l'accueil ; la maquette reste le repli. */
   illustration: IllustrationKey;
+  /** Ce que le produit fait pendant la scène : 1 ou 2 notifications posées sur l'illustration. */
+  chips?: HeroChip[];
   /** Fond du panneau qui porte la maquette. */
   tone: "mist" | "sand" | "lilac" | "tosca";
   title: string;
@@ -192,7 +194,7 @@ export interface HeroFold {
   cta: string;
   /** Le film en boucle sous le message (fond blanc, posé en multiply). */
   film: {
-    webm: string;
+    webm?: string;
     mp4: string;
     poster: string;
     /** La même boucle en image animée, quand la vidéo ne peut pas démarrer seule. */
@@ -226,6 +228,8 @@ export interface Story {
   duration: number;
   /** Le métier montré : « Copropriétaire », « Syndic bénévole »… */
   role: string;
+  /** La langue parlée dans le film, telle qu'elle s'écrit : « Français », « الدارجة », « English », « Español ». */
+  lang: string;
   /** Le lieu, en pastille sur la carte : « Hall de l'immeuble »… */
   place: string;
   /** Le sujet du film, en titre sous la carte : une situation, jamais un avis. */
@@ -252,6 +256,10 @@ export interface StoriesBlock {
   pause: string;
   close: string;
   seek: string;
+  /** Filtre par langue : « Toutes ». */
+  all: string;
+  /** Mention des films qui ne sont pas en français : « sous-titré en français ». */
+  subtitled: string;
   items: Story[];
 }
 
@@ -508,8 +516,8 @@ export interface SiteContent {
     ticker: { label: string; ariaLabel: string; items: TickerItem[] };
     /** Ruban défilant : ces chiffres alternent avec les photos. */
     stats: Stat[];
-    /** Photos du ruban ; `scene` remplace la photo par une scène peinte qui tourne en boucle. */
-    statPhotos: { image: string; alt: string; scene?: Scene }[];
+    /** Images du ruban : l'affiche d'une scène peinte y tourne en boucle (components/cover.tsx). */
+    statPhotos: { image: string; alt: string }[];
     /** Film de lancement (65 s), sous la barre de confiance. */
     video: {
       kicker: string;
@@ -647,6 +655,8 @@ export interface SiteContent {
   };
 
   details: Record<DetailSlug, DetailPage>;
+  /** Le visuel de chaque étape des pages de détail : scène peinte + notification du produit. */
+  detailVisuals: Record<DetailSlug, { scene: Scene; chip: HeroChip }[]>;
   articles: Record<ArticleSlug, ArticlePage>;
 
   detailCommon: {

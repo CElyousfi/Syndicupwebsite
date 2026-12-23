@@ -32,6 +32,15 @@ export function HeroBackdrop() {
           strokeLinecap="round"
           fill="none"
         />
+        <path
+          d="M -260 120 C 260 -160 980 40 900 420 C 840 720 320 640 140 900 C 40 1040 -40 1120 -120 1180"
+          pathLength={1}
+          className="brand-line-glint brand-line-glint-wide"
+          stroke="#fff"
+          strokeWidth="88"
+          strokeLinecap="round"
+          fill="none"
+        />
       </g>
       <g className="hero-drift-alt">
         <path
@@ -40,6 +49,16 @@ export function HeroBackdrop() {
           strokeWidth="170"
           strokeLinecap="round"
           fill="none"
+        />
+        <path
+          d="M 2140 260 C 1620 160 1220 520 1420 800 C 1560 1000 1900 960 2080 820"
+          pathLength={1}
+          className="brand-line-glint brand-line-glint-wide"
+          stroke="#fff"
+          strokeWidth="78"
+          strokeLinecap="round"
+          fill="none"
+          style={{ animationDelay: "-7s" }}
         />
       </g>
     </svg>

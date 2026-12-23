@@ -1,4 +1,4 @@
-import { PAINTED } from "../scenes";
+import { cityStill, PAINTED } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const home: SiteContent["home"] = {
@@ -28,19 +28,20 @@ export const home: SiteContent["home"] = {
       { label: "Essai", value: "30 jours sur vos vraies données, sans engagement", href: "/demo" },
     ],
   },
+  // Le ruban : 12 scènes peintes qui tournent en boucle (les 4 villes, 8 situations du produit).
   statPhotos: [
-    { image: "/images/maroc/rabat-kasbah-hd.jpg", alt: "Kasbah des Oudayas à Rabat, vue depuis le Bouregreg" },
-    { image: "/images/residence-seafront.jpg", alt: "Résidence en front de mer, jardins et palmiers" },
-    { image: PAINTED.gardienLoop.src, alt: PAINTED.gardienLoop.alt, scene: PAINTED.gardienLoop },
-    { image: "/images/residence-fountain.jpg", alt: "Résidence avec fontaine et pelouse" },
-    { image: PAINTED.ag.src, alt: PAINTED.ag.alt, scene: PAINTED.ag },
-    { image: "/images/maroc/chefchaouen-ruelle-hd.jpg", alt: "Ruelle blanche et bleue d'une médina marocaine" },
-    { image: "/images/residence-hero.jpg", alt: "Façade d'une résidence" },
-    { image: PAINTED.emmenagement.src, alt: PAINTED.emmenagement.alt, scene: PAINTED.emmenagement },
-    { image: "/images/residence-courtyard.jpg", alt: "Cour intérieure d'une résidence" },
-    { image: "/images/residence-entrance.jpg", alt: "Entrée d'une résidence" },
-    { image: "/images/espace-piscine.jpg", alt: "Piscine d'une résidence" },
-    { image: "/images/maroc/ciel-oiseaux-hd.jpg", alt: "Vol d'oiseaux dans un ciel bleu, à contre-jour" },
+    { image: PAINTED.rabat.src, alt: PAINTED.rabat.alt },
+    { image: PAINTED.residents.src, alt: PAINTED.residents.alt },
+    { image: PAINTED.gardien.src, alt: PAINTED.gardien.alt },
+    { image: PAINTED.casablanca.src, alt: PAINTED.casablanca.alt },
+    { image: PAINTED.ag.src, alt: PAINTED.ag.alt },
+    { image: PAINTED.lcd.src, alt: PAINTED.lcd.alt },
+    { image: PAINTED.marrakech.src, alt: PAINTED.marrakech.alt },
+    { image: PAINTED.emmenagement.src, alt: PAINTED.emmenagement.alt },
+    { image: PAINTED.annexes.src, alt: PAINTED.annexes.alt },
+    { image: PAINTED.tanger.src, alt: PAINTED.tanger.alt },
+    { image: PAINTED.appels.src, alt: PAINTED.appels.alt },
+    { image: PAINTED.multi.src, alt: PAINTED.multi.alt },
   ],
   stats: [
     { kicker: "CONFORMITÉ", value: "12/12", caption: "Annexes du décret générées" },
@@ -67,6 +68,10 @@ export const home: SiteContent["home"] = {
     {
       mockup: "annexe-mini",
       illustration: "pillar-annexes",
+      chips: [
+        { icon: "review", tone: "sand", title: "12 annexes sur 12", meta: "Exercice 2026 · PDF horodatés" },
+        { icon: "check", tone: "sage", title: "Écart d'arrondi attribué", meta: "48 lots · 10 000 tantièmes" },
+      ],
       tone: "mist",
       title: "Comptabilité conforme, annexes générées",
       desc: "Les 12 annexes du décret sortent de vos écritures, pas d'une ressaisie la veille de l'AG.",
@@ -80,6 +85,10 @@ export const home: SiteContent["home"] = {
     {
       mockup: "appels-rows",
       illustration: "pillar-appels",
+      chips: [
+        { icon: "check", tone: "sage", title: "Paiement reçu", meta: "Lot A-12 · 1 065,20 MAD" },
+        { icon: "sms", tone: "tosca", title: "Relance envoyée", meta: "Palier 1 · en votre nom" },
+      ],
       tone: "sand",
       title: "Appels de fonds encaissés, impayés relancés",
       desc: "Le recouvrement démarre seul, par paliers, en votre nom — sans que vous ayez à téléphoner à un voisin.",
@@ -93,6 +102,10 @@ export const home: SiteContent["home"] = {
     {
       mockup: "vote",
       illustration: "pillar-ag",
+      chips: [
+        { icon: "assembly", tone: "lilac", title: "Quorum atteint", meta: "7 320 / 10 000 tantièmes" },
+        { icon: "review", tone: "sand", title: "PV généré", meta: "À la clôture de la séance" },
+      ],
       tone: "lilac",
       title: "Assemblées tenues, PV opposable",
       desc: "Convocation prouvable, quorum calculé, votes en tantièmes, procès-verbal généré à la clôture de la séance.",
@@ -106,6 +119,10 @@ export const home: SiteContent["home"] = {
     {
       mockup: "phone-resident",
       illustration: "pillar-residents",
+      chips: [
+        { icon: "check", tone: "sage", title: "Quittance émise", meta: "Lot B-04 · à jour" },
+        { icon: "sms", tone: "tosca", title: "Incident déclaré", meta: "Ascenseur · photo jointe" },
+      ],
       tone: "tosca",
       title: "Copropriétaires informés, gardien équipé",
       desc: "Chacun voit ce qui le concerne depuis son téléphone. Le gardien saisit les incidents et les factures sur place.",
@@ -126,11 +143,11 @@ export const home: SiteContent["home"] = {
     lede: "SyndicUp donne une mémoire à votre résidence : chaque paiement, chaque dépense, chaque décision d'AG est tracée, et Dari répond aux copropriétaires à toute heure.",
     cta: "Réserver une démo",
     film: {
-      webm: "/video/fold-residence-v3.webm",
-      mp4: "/video/fold-residence-v3.mp4",
-      poster: "/video/fold-residence-v3-poster.jpg",
-      animAvif: "/video/fold-residence-v3-anim.avif",
-      animWebp: "/video/fold-residence-v3-anim.webp",
+      // v4 (23 déc. 2026) : nouvelle animation, en boucle sans couture (la dernière image est la première).
+      mp4: "/media/v2/fold-residence-v4.mp4",
+      poster: "/media/v2/fold-residence-v4-poster.jpg",
+      animAvif: "/media/v2/fold-residence-v4-anim.avif",
+      animWebp: "/media/v2/fold-residence-v4-anim.webp",
       label:
         "Devant leur résidence, 4 copropriétaires s'énervent : une facture à la main, un doigt pointé vers l'immeuble, un téléphone qui ne répond pas. À côté, un 5e, calme, regarde son téléphone : Dari, l'assistant SyndicUp, lui répond.",
     },
@@ -150,7 +167,7 @@ export const home: SiteContent["home"] = {
       h1Accent: "qui peut prouver",
       lede: "Les 12 annexes du Décret 2.23.700 générées automatiquement, chaque dépense avec sa facture, chaque assemblée avec son PV opposable.",
       question: "Où en est ma copropriété, ce matin ?",
-      image: "/images/hero/dashboard-v2.jpg",
+      image: PAINTED.benevole.src,
       imageAlt: "Tableau de bord du syndic : trésorerie, impayés, lots, incidents et les 12 annexes prêtes",
       cards: [
         {
@@ -184,7 +201,7 @@ export const home: SiteContent["home"] = {
       h1Accent: "générées sans ressaisie",
       lede: "Elles se génèrent depuis vos écritures, réparties aux tantièmes au centime, avec le détail du calcul par lot et le justificatif derrière chaque ligne.",
       question: "Puis-je sortir les 12 annexes sans les ressaisir ?",
-      image: "/images/hero/annexe.jpg",
+      image: PAINTED.annexes.src,
       imageAlt: "Annexe 10 générée : charges par lot, tantièmes et quote-part, total 332 815,00 MAD",
       cards: [
         {
@@ -219,7 +236,7 @@ export const home: SiteContent["home"] = {
       h1Accent: "sans sa facture",
       lede: "La dépense sans justificatif reste bloquée dans la file de validation jusqu'à ce que la pièce soit jointe. Le blocage est le produit, pas un bug.",
       question: "Une dépense peut-elle passer sans sa facture ?",
-      image: "/images/hero/validation.jpg",
+      image: PAINTED.cloture.src,
       imageAlt: "File de validation : une dépense à valider, une validée, une bloquée faute de justificatif",
       cards: [
         {
@@ -253,7 +270,7 @@ export const home: SiteContent["home"] = {
       h1Accent: "devant toute contestation",
       lede: "Quorum calculé en tantièmes, majorité affichée avant le vote, procès-verbal généré à la clôture de la séance et distribué à tous sous 48 heures.",
       question: "Mon PV tiendra-t-il devant une contestation ?",
-      image: "/images/hero/vote.jpg",
+      image: PAINTED.ag.src,
       imageAlt: "Vote du point 3 en assemblée : pour, contre, abstention, quorum atteint, PV généré",
       cards: [
         {
@@ -286,7 +303,7 @@ export const home: SiteContent["home"] = {
       h1Accent: "tout ce qui le concerne",
       lede: "Son solde, ses quittances, ses incidents et les justificatifs des charges communes, depuis son téléphone. En français ou en arabe.",
       question: "Que voit le copropriétaire depuis son téléphone ?",
-      image: "/images/hero/resident-v2.jpg",
+      image: PAINTED.resident.src,
       imageAlt: "Espace résident : solde à jour, annexes prêtes, justificatifs et maintenance en cours",
       cards: [
         {
@@ -383,9 +400,8 @@ export const home: SiteContent["home"] = {
       answer: "Relances graduées en votre nom, chaque dirham relié à sa pièce.",
       href: "/appels-de-fonds-recouvrement",
       linkLabel: "Recouvrement",
-      image: "/images/maroc/casablanca-coucher-hd.jpg",
-      alt: "Casablanca au coucher du soleil, ses tours d'habitation et la mosquée Hassan II à l'horizon",
-      position: "78% 50%",
+      image: PAINTED.casablanca.src,
+      alt: PAINTED.casablanca.alt,
     },
     {
       city: "Rabat",
@@ -394,9 +410,8 @@ export const home: SiteContent["home"] = {
       answer: "Nous reprenons votre fichier ; les 12 annexes sortent à chaque clôture.",
       href: "/comptabilite-annexes",
       linkLabel: "Comptabilité et annexes",
-      image: "/images/maroc/rabat-kasbah-hd.jpg",
-      alt: "Rabat, la Kasbah des Oudayas au-dessus du Bouregreg",
-      position: "50% 78%",
+      image: PAINTED.rabat.src,
+      alt: PAINTED.rabat.alt,
     },
     {
       city: "Marrakech",
@@ -405,9 +420,8 @@ export const home: SiteContent["home"] = {
       answer: "Séjours déclarés, quote-part recalculée, registre des occupants à jour.",
       href: "/location-courte-duree",
       linkLabel: "Location courte durée",
-      image: "/images/maroc/marrakech-koutoubia-hd.jpg",
-      alt: "Marrakech, la Koutoubia et les toits de la médina au coucher du soleil, l'Atlas au loin",
-      position: "30% 50%",
+      image: PAINTED.marrakech.src,
+      alt: PAINTED.marrakech.alt,
     },
     {
       city: "Tanger",
@@ -416,9 +430,8 @@ export const home: SiteContent["home"] = {
       answer: "Copropriété installée avant la remise des clés, acquéreurs invités avec leurs clés.",
       href: "/pour-promoteurs",
       linkLabel: "Pour les promoteurs",
-      image: "/images/maroc/tanger-baie-hd.jpg",
-      alt: "Tanger et sa baie au coucher du soleil : la médina blanche, le port et les nouveaux quartiers",
-      position: "62% 50%",
+      image: PAINTED.tanger.src,
+      alt: PAINTED.tanger.alt,
     },
   ],
 
@@ -426,8 +439,8 @@ export const home: SiteContent["home"] = {
   placeTitle: "Pensé au Maroc, pour les copropriétés d'ici.",
   placeBody:
     "Le Décret 2.23.700, les AG en 2 langues, les charges en dirhams, les fournisseurs du quartier : SyndicUp n'est pas un logiciel étranger adapté. Il est né dans un immeuble de 48 lots à Casablanca, et il est construit avec ceux qui gèrent.",
-  placeImage: "/images/maroc/casablanca-coucher-hd.jpg",
-  placeImageAlt: "Toits de Casablanca au coucher du soleil, la mosquée Hassan II à l'horizon",
+  placeImage: cityStill("casablanca"),
+  placeImageAlt: PAINTED.casablanca.alt,
   placeCta: "Notre histoire",
 
   trustKicker: "CONFIANCE",
@@ -435,8 +448,8 @@ export const home: SiteContent["home"] = {
   trustBody:
     "Une plateforme de gestion tient les chiffres de centaines de familles. Elle se construit comme une banque : isolée, chiffrée, et vérifiable.",
   trustCta: "Comment nous protégeons vos données",
-  trustImage: "/images/maroc/casablanca-coucher-hd.jpg",
-  trustImageAlt: "Casablanca au coucher du soleil, ses tours d'habitation et la mosquée Hassan II à l'horizon",
+  trustImage: cityStill("casablanca"),
+  trustImageAlt: PAINTED.casablanca.alt,
   trust: [
     { icon: "server", k: "Hébergement", v: "Francfort, Union européenne", desc: "Application et base de données dans le même centre ; sauvegardes restaurées pour de vrai, pas seulement prises." },
     { icon: "lock", k: "Chiffrement", v: "En transit et au repos", desc: "TLS partout ; chaque facture servie par un lien signé, à durée limitée." },
@@ -451,32 +464,32 @@ export const home: SiteContent["home"] = {
   portfolio: [
     {
       href: "/pour-syndic-benevole",
-      image: "/images/portfolio/benevole-v2.jpg",
-      imageAlt: "Entrée d'une résidence en copropriété",
+      image: PAINTED.benevole.src,
+      imageAlt: PAINTED.benevole.alt,
       title: "Syndic bénévole",
     },
     {
       href: "/pour-cabinet-syndic",
-      image: "/images/portfolio/cabinet-v2-hd.jpg",
-      imageAlt: "Cour intérieure d'une résidence sous mandat",
+      image: PAINTED.cabinet.src,
+      imageAlt: PAINTED.cabinet.alt,
       title: "Cabinet de syndic",
     },
     {
       href: "/pour-promoteurs",
-      image: "/images/portfolio/promoteur-v2-hd.jpg",
-      imageAlt: "Espace commun d'une résidence neuve",
+      image: PAINTED.emmenagement.src,
+      imageAlt: PAINTED.emmenagement.alt,
       title: "Promoteurs",
     },
     {
       href: "/multi-residences-cabinets",
-      image: "/images/portfolio/multi-v2-hd.jpg",
-      imageAlt: "Résidence d'un portefeuille multi-sites",
+      image: PAINTED.multi.src,
+      imageAlt: PAINTED.multi.alt,
       title: "Multi-résidences",
     },
     {
       href: "/location-courte-duree",
-      image: "/images/portfolio/lcd-v2-hd.jpg",
-      imageAlt: "Résidence avec location saisonnière",
+      image: PAINTED.lcd.src,
+      imageAlt: PAINTED.lcd.alt,
       title: "Location courte durée",
     },
   ],
@@ -542,8 +555,10 @@ export const home: SiteContent["home"] = {
      prouver »). Sous-titres calés sur la voix, à la demi-seconde. */
   stories: {
     kicker: "EN SITUATION",
-    title: "4 scènes d'un immeuble ordinaire.",
-    lede: "Une charge qu'on ne comprend pas, des annexes à rendre, un vote, une fuite. 15 secondes chacune, là où ça se passe.",
+    title: "8 scènes d'immeubles ordinaires.",
+    lede: "Une charge qu'on ne comprend pas, un paiement depuis le palier, des clés à remettre, une fuite. 15 secondes chacune, là où ça se passe : en français, en darija, en anglais ou en espagnol.",
+    all: "Toutes",
+    subtitled: "sous-titré en français",
     note: "Mises en scène : personnages et images générés par IA. Ce ne sont pas des témoignages de clients.",
     soundOn: "Activer le son",
     soundOff: "Couper le son",
@@ -554,6 +569,7 @@ export const home: SiteContent["home"] = {
     items: [
       {
         id: "copro",
+        lang: "Français",
         mp4: "/media/v2/film-copro-v1.mp4",
         poster: "/media/v2/film-copro-v1.jpg",
         duration: 15,
@@ -574,7 +590,50 @@ export const home: SiteContent["home"] = {
         linkLabel: "L'application résidents",
       },
       {
+        id: "paiement",
+        lang: "Darija",
+        mp4: "/media/v2/film-paiement-v1.mp4",
+        poster: "/media/v2/film-paiement-v1.jpg",
+        duration: 15,
+        role: "Copropriétaire",
+        place: "Palier de l'immeuble",
+        title: "Payé depuis le palier.",
+        captionStyle: "bold",
+        // Sous-titres français d'un film parlé en darija ; calés sur la voix.
+        captions: [
+          { from: 0.3, to: 2.0, text: "J'ai payé le syndic de ce mois." },
+          { from: 3.9, to: 5.5, text: "Depuis le téléphone, debout ici." },
+          { from: 7.3, to: 8.8, text: "Et la quittance vient d'arriver." },
+          { from: 10.7, to: 12.9, text: "Plus personne ne me dira que je n'ai pas payé." },
+        ],
+        proof: { label: "LOT A-12 · PAIEMENT EN LIGNE", value: "1 065,20 MAD → quittance émise" },
+        href: "/appels-de-fonds-recouvrement",
+        linkLabel: "Appels de fonds",
+      },
+      {
+        id: "hote",
+        lang: "English",
+        mp4: "/media/v2/film-hote-v1.mp4",
+        poster: "/media/v2/film-hote-v1.jpg",
+        duration: 15,
+        role: "Propriétaire, location courte durée",
+        place: "Marrakech, avant l'arrivée",
+        title: "Le séjour déclaré avant les valises.",
+        captionStyle: "mono",
+        // Sous-titres français d'un film parlé en english ; calés sur la voix.
+        captions: [
+          { from: 0.3, to: 1.8, text: "Les voyageurs arrivent à 16 h." },
+          { from: 3.9, to: 6.5, text: "Le séjour est déjà déclaré : l'immeuble sait qui arrive." },
+          { from: 7.2, to: 9.5, text: "L'eau et les déchets sont répartis sur leurs jours de présence." },
+          { from: 11.3, to: 13.1, text: "Plus personne n'en débat en assemblée." },
+        ],
+        proof: { label: "CLÉ D'USAGE · VOTÉE EN AG", value: "Eau, déchets, gardiennage : appliqués aux séjours" },
+        href: "/location-courte-duree",
+        linkLabel: "Location courte durée",
+      },
+      {
         id: "benevole",
+        lang: "Français",
         mp4: "/media/v2/film-benevole-v1.mp4",
         poster: "/media/v2/film-benevole-v1.jpg",
         duration: 15,
@@ -594,7 +653,50 @@ export const home: SiteContent["home"] = {
         linkLabel: "Comptabilité & annexes",
       },
       {
+        id: "cabinet",
+        lang: "Darija",
+        mp4: "/media/v2/film-cabinet-v1.mp4",
+        poster: "/media/v2/film-cabinet-v1.jpg",
+        duration: 15,
+        role: "Gestionnaire de cabinet",
+        place: "Bureau du cabinet",
+        title: "40 immeubles, un seul écran.",
+        captionStyle: "box",
+        // Sous-titres français d'un film parlé en darija ; calés sur la voix.
+        captions: [
+          { from: 0.3, to: 2.0, text: "J'ai 40 immeubles." },
+          { from: 3.3, to: 5.4, text: "Chacun avec ses propres comptes." },
+          { from: 7.0, to: 10.1, text: "Celui qui n'a pas payé reçoit le rappel tout seul." },
+          { from: 11.3, to: 13.4, text: "Et moi, je vois tout sur un seul écran." },
+        ],
+        proof: { label: "PORTEFEUILLE DU CABINET", value: "Comptes cloisonnés · relances automatiques" },
+        href: "/pour-cabinet-syndic",
+        linkLabel: "Pour les cabinets",
+      },
+      {
+        id: "promoteur",
+        lang: "Español",
+        mp4: "/media/v2/film-promoteur-v1.mp4",
+        poster: "/media/v2/film-promoteur-v1.jpg",
+        duration: 15,
+        role: "Promoteur",
+        place: "Tanger, jour de livraison",
+        title: "Les clés, et la copropriété avec.",
+        captionStyle: "lime",
+        // Sous-titres français d'un film parlé en español ; calés sur la voix.
+        captions: [
+          { from: 0.3, to: 1.7, text: "Aujourd'hui, on remet les clés." },
+          { from: 3.7, to: 6.2, text: "Chaque acquéreur a déjà son accès sur son téléphone." },
+          { from: 7.1, to: 9.3, text: "Ses charges, ses documents, tout." },
+          { from: 11.3, to: 13.7, text: "La copropriété est en place avant qu'ils emménagent." },
+        ],
+        proof: { label: "REMISE DES CLÉS", value: "1 accès par acquéreur · lots et tantièmes chargés" },
+        href: "/pour-promoteurs",
+        linkLabel: "Pour les promoteurs",
+      },
+      {
         id: "ag",
+        lang: "Français",
         mp4: "/media/v2/film-ag-v1.mp4",
         poster: "/media/v2/film-ag-v1.jpg",
         duration: 15,
@@ -615,6 +717,7 @@ export const home: SiteContent["home"] = {
       },
       {
         id: "gardien",
+        lang: "Français",
         mp4: "/media/v2/film-gardien-v1.mp4",
         poster: "/media/v2/film-gardien-v1.jpg",
         duration: 15,

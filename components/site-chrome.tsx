@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { BrandLine } from "@/components/brand-line";
 import { BrandShape, type BrandShapeVariant } from "@/components/brand-shape";
 import { DemoEmailForm } from "@/components/demo-email-form";
 import { ManageCookiesLink } from "@/components/cookie-consent";
@@ -98,14 +99,14 @@ export function CtaBand({ locale, c }: { locale: Locale; c: SiteContent }) {
             <rect width="1200" height="520" fill="url(#cta-band-bg)" />
             {/* Le gribouillis se trace à l'arrivée du bandeau, puis dérive à peine. */}
             <g className="drift-slow">
-              <path
+              <BrandLine
                 d="M -120 380 C 120 60 380 40 420 260 C 460 480 160 520 260 300 C 360 80 700 -60 820 180 C 940 420 640 560 720 340 C 800 120 1120 60 1320 260"
-                pathLength={1}
-                className="draw-path"
                 stroke="#2f9f6a"
-                strokeWidth="92"
-                strokeLinecap="round"
-                fill="none"
+                strokeWidth={92}
+                glint="#1b7049"
+                glintOpacity={0.5}
+                duration={16}
+                draw
               />
             </g>
           </svg>

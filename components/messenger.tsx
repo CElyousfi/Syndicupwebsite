@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLine } from "@/components/brand-line";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DariAvatar, DariMotion, preloadDari, type DariPose } from "@/components/dari";
@@ -349,7 +350,7 @@ function HomeView({
     <div className="min-h-0 flex-1 overflow-y-auto bg-ground">
       <header className="relative bg-[linear-gradient(160deg,#1f7a50_0%,#17603f_55%,#0f4a30_100%)] px-6 pb-24 pt-6 text-white">
         <svg viewBox="0 0 256 256" aria-hidden="true" className="pointer-events-none absolute -end-10 -top-10 h-[220px] w-[220px] opacity-[0.12]">
-          <path d="M -60 70 C 30 -40 150 10 128 100 C 106 190 -20 220 26 140 C 72 60 210 20 240 110 C 270 200 160 310 92 250 C 24 190 120 100 330 150" stroke="#dff28a" strokeWidth="30" strokeLinecap="round" fill="none" />
+          <BrandLine d="M -60 70 C 30 -40 150 10 128 100 C 106 190 -20 220 26 140 C 72 60 210 20 240 110 C 270 200 160 310 92 250 C 24 190 120 100 330 150" stroke="#dff28a" strokeWidth={30} glint="#ffffff" duration={10} />
         </svg>
         <div className="relative flex items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}

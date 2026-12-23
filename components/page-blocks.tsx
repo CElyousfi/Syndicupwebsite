@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLine } from "@/components/brand-line";
 import { DemoEmailForm } from "@/components/demo-email-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { UiIcon, type UiIconName } from "@/components/icons";
@@ -39,7 +40,7 @@ export function PageHero({
   lede: string;
   /** L'écran illustré à droite ; sans scène, le fold reste centré. */
   scene?: SceneData;
-  /** Une vraie photo en fond de tout le fold, le texte passe en blanc (fold centré uniquement). */
+  /** Une ville peinte en fond de tout le fold, le texte passe en blanc (fold centré uniquement). */
   photo?: { image: string; alt: string; position?: string };
   email?: { label: string; placeholder: string; cta: string };
   /** Trois ou quatre faits courts sous le chapô : « 12 / 12 annexes », « FR & AR »… */
@@ -65,10 +66,10 @@ export function PageHero({
             priority
             sizes="100vw"
             quality={95}
-            className="object-cover"
+            className="ken-burns object-cover"
             style={{ objectPosition: photo.position ?? "center 40%" }}
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_18_22_/_0.6)_0%,rgb(16_18_22_/_0.42)_45%,rgb(16_18_22_/_0.72)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_18_22_/_0.62)_0%,rgb(16_18_22_/_0.46)_45%,rgb(16_18_22_/_0.76)_100%)]" />
         </>
       ) : (
         <HeroBackdrop />
@@ -116,11 +117,10 @@ export function PageHero({
             {children}
           </div>
           {scene && (
-            <div className="hero-enter" style={{ ["--d" as string]: "220ms" }}>
-              {/* L'inclinaison sur un élément à part : l'animation d'arrivée garde la main sur `transform`. */}
-              <div className="tilt" data-tilt>
-                <Scene scene={scene} priority sizes="(max-width: 1024px) 100vw, 680px" />
-              </div>
+            // Le blanc de la peinture se fond dans le fond teinté du fold (multiply, posé sur
+            // le bloc le plus extérieur : un bloc transformé isole ses enfants du fond).
+            <div className="hero-enter scene-blend" style={{ ["--d" as string]: "220ms" }}>
+              <Scene scene={scene} priority sizes="(max-width: 1024px) 100vw, 680px" />
             </div>
           )}
         </div>
@@ -256,10 +256,10 @@ export interface Stat {
 }
 
 const STAT_TONES = [
-  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", text: "text-white" },
-  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", text: "text-ink" },
-  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", text: "text-white" },
-  { from: "#4c6c5a", to: "#5c7f6b", stroke: "#6f927e", text: "text-white" },
+  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", glint: "#1b7049", text: "text-white" },
+  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", glint: "#ffffff", text: "text-ink" },
+  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", glint: "#3f6771", text: "text-white" },
+  { from: "#4c6c5a", to: "#5c7f6b", stroke: "#6f927e", glint: "#4c6c5a", text: "text-white" },
 ] as const;
 
 const SCRIBBLE =
@@ -284,7 +284,7 @@ export function StatTiles({ stats, id }: { stats: Stat[]; id: string }) {
                 </linearGradient>
               </defs>
               <rect width="256" height="256" fill={`url(#${gid})`} />
-              <path d={SCRIBBLE} transform={i % 2 ? "scale(-1 1) translate(-256 0)" : ""} stroke={t.stroke} strokeWidth="32" strokeLinecap="round" fill="none" />
+              <BrandLine d={SCRIBBLE} transform={i % 2 ? "scale(-1 1) translate(-256 0)" : undefined} stroke={t.stroke} strokeWidth={32} glint={t.glint} glintOpacity={0.6} duration={9 + (i % 3) * 2} delay={i * 1.7} />
             </svg>
             <span className="relative flex items-baseline gap-1.5">
               <span className="tnum text-[46px] font-bold leading-none tracking-[-0.03em]" data-count>
@@ -363,8 +363,8 @@ export function AudienceGrid({ items, locale }: { items: Audience[]; locale: Loc
         return (
           <div key={a.title} className="card card-lift flex flex-col p-7">
             {art && (
-              <div className="mx-auto w-full max-w-[200px]">
-                <Image src={art.src} alt="" width={art.width} height={art.height} quality={95} sizes="200px" className="h-auto w-full" />
+              <div className="mx-auto w-full max-w-[220px]">
+                <Scene scene={{ ...art, alt: "" }} sizes="220px" />
               </div>
             )}
             <h3 className="mt-5 text-[19px] font-bold text-ink">{a.title}</h3>

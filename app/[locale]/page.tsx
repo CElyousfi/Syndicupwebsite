@@ -18,6 +18,7 @@ import { StoryWall } from "@/components/story-wall";
 import { Mockup } from "@/components/mockups";
 import { RoleTabs } from "@/components/role-tabs";
 import { Scene } from "@/components/scene";
+import { SceneLive } from "@/components/scene-live";
 import { SecurityIcon, UiIcon } from "@/components/icons";
 import { TrustBar } from "@/components/trust-bar";
 import { illustration } from "@/content/scenes";
@@ -135,10 +136,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   data-reveal={i % 2 === 1 ? "start" : "end"}
                 >
                   {illustration(p.illustration) ? (
-                    <Scene
+                    <SceneLive
                       scene={illustration(p.illustration)!}
+                      chips={p.chips}
                       sizes="(max-width: 768px) 100vw, 580px"
-                      className="overflow-hidden rounded-2xl"
                     />
                   ) : (
                     <FeatureComposition kind={p.mockup} locale={l} tone={p.tone} minHeight={420} />
@@ -221,7 +222,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   scene={illustration(card.illustration)!}
                   sizes="(max-width: 768px) 100vw, 320px"
                   className="mx-auto max-w-[300px]"
-                  hoverScope=".card"
                 />
               ) : (
                 <span className={`icon-tile ${ICON_TONE[card.tone]}`}>

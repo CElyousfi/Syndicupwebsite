@@ -15,12 +15,19 @@ import { href, type Locale } from "@/lib/i18n";
  * de lecture, ce que le produit affiche à ce moment-là et le lien vers la page
  * du métier.
  *
+ * Les films sont tournés dans 4 langues (français, darija, anglais, espagnol) :
+ * la langue est en pastille sur la carte, un filtre les trie, et ceux qui ne
+ * sont pas en français sont sous-titrés en français dans le lecteur.
+ *
  * Ce sont des mises en scène, pas des témoignages : `stories.note` le dit sous
  * la section, et le lecteur le rappelle.
  */
 export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: Locale }) {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState<Story | null>(null);
+  const [lang, setLang] = useState<string | null>(null);
+  const langs = stories.items.map((s) => s.lang).filter((l, i, all) => all.indexOf(l) === i);
+  const shown = lang ? stories.items.filter((s) => s.lang === lang) : stories.items;
   const videos = useRef(new Map<string, HTMLVideoElement>());
   const cards = useRef(new Map<string, HTMLElement>());
   const opener = useRef<HTMLElement | null>(null);
@@ -47,7 +54,7 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
     );
     cards.current.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [lang]);
 
   // Une seule carte tourne à la fois — et aucune quand le lecteur est ouvert.
   useEffect(() => {
@@ -75,12 +82,23 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
 
   return (
     <div>
-      <ul
-        className="story-wall -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:grid lg:snap-none lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
-        data-reveal-children
-      >
-        {stories.items.map((s) => (
-          <li key={s.id} className="w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-auto lg:max-w-none">
+      {langs.length > 1 && (
+        <div className="story-langs" role="group" aria-label={stories.kicker}>
+          <button type="button" className="story-lang" aria-pressed={lang === null} onClick={() => setLang(null)}>
+            {stories.all}
+            <span className="tnum">{stories.items.length}</span>
+          </button>
+          {langs.map((l) => (
+            <button key={l} type="button" className="story-lang" aria-pressed={lang === l} onClick={() => setLang(l)}>
+              {l}
+              <span className="tnum">{stories.items.filter((s) => s.lang === l).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="story-wall -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+        {shown.map((s) => (
+          <li key={s.id} className="story-item w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-[calc((100%-72px)/4)] lg:max-w-none">
             <button
               type="button"
               ref={(el) => {
@@ -121,9 +139,10 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
               <span className="story-bar" aria-hidden="true">
                 <span />
               </span>
-              <span className="absolute start-4 top-6 rounded-full bg-white/[0.18] px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
+              <span className="absolute start-4 top-6 max-w-[62%] truncate rounded-full bg-white/[0.18] px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
                 {s.place}
               </span>
+              <span className="story-lang-badge">{s.lang}</span>
               <span className="story-play" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24">
                   <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
@@ -325,7 +344,14 @@ function StoryPlayer({
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <div className="min-w-[62%] flex-1">
-              <p className="text-[12.5px] font-semibold text-action-deep">{story.role}</p>
+              <p className="text-[12.5px] font-semibold text-action-deep">
+                {story.role}
+                <span className="font-medium text-soft">
+                  {" · "}
+                  {story.lang}
+                  {story.lang !== "Français" && `, ${stories.subtitled}`}
+                </span>
+              </p>
               <p className="mt-0.5 text-balance text-[20px] font-bold leading-[1.2] tracking-[-0.02em] text-ink">{story.title}</p>
             </div>
             <Link href={href(locale, story.href)} className="btn btn-sm btn-dark shrink-0" onClick={onClose}>

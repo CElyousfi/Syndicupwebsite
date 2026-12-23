@@ -21,7 +21,6 @@ export function Scene({
   priority = false,
   aspect,
   className = "",
-  hoverScope,
 }: {
   scene: SceneData;
   variant?: "frameless" | "boxed";
@@ -30,14 +29,15 @@ export function Scene({
   /** Cadre imposé (ex. "16 / 10") : l'image y tient entière, centrée — pour aligner des cartes. */
   aspect?: string;
   className?: string;
-  /** Parent dont le survol rejoue la scène animée (ex. ".card"). */
-  hoverScope?: string;
 }) {
-  if (scene.clip && !aspect) {
+  if (scene.clip) {
     // Les scènes peintes se fondent dans le blanc : pas de coins, pas de cadre.
     return (
-      <div className={`scene-painted ${className}`}>
-        <SceneClip scene={scene} hoverScope={hoverScope} />
+      <div
+        className={`scene-painted ${aspect ? "scene-fit" : ""} ${className}`}
+        style={aspect ? { aspectRatio: aspect } : undefined}
+      >
+        <SceneClip scene={scene} />
       </div>
     );
   }

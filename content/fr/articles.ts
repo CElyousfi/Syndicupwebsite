@@ -1,3 +1,4 @@
+import { PAINTED } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const articles: SiteContent["articles"] = {
@@ -8,8 +9,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Ce que le Décret 2.23.700 exige d'un syndic : documents à produire, calendrier, erreurs coûteuses, ordre de mise en conformité — et ce qui reste à confirmer juridiquement.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · LECTURE 9 MIN · FR / AR",
-    image: "/images/residence-hero.jpg",
-    imageAlt: "Façade d'une résidence en copropriété au Maroc",
+    image: PAINTED.journal.src,
+    imageAlt: PAINTED.journal.alt,
     sections: [
       {
         heading: "Ce qui change vraiment",
@@ -69,8 +70,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "États de situation, états de mouvement, états par lot : à quoi sert chaque annexe des comptes de copropriété, qui la lit, et ce qui la rend contestable.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · LECTURE 7 MIN · FR / AR",
-    image: "/images/residence-courtyard.jpg",
-    imageAlt: "Cour intérieure d'une résidence en copropriété",
+    image: PAINTED.annexes.src,
+    imageAlt: PAINTED.annexes.alt,
     sections: [
       {
         heading: "La logique d'ensemble",
@@ -138,8 +139,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Les 14 opérations à mener avant l'assemblée générale de clôture, dans l'ordre : rapprochements, justificatifs, lettrage, annexes, convocation, feuille de présence, PV.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · À IMPRIMER · FR / AR",
-    image: "/images/residence-entrance.jpg",
-    imageAlt: "Entrée d'une résidence, jour d'assemblée générale",
+    image: PAINTED.cloture.src,
+    imageAlt: PAINTED.cloture.alt,
     sections: [
       {
         heading: "Avant la clôture des comptes",
@@ -202,8 +203,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Modèle de convocation d'AG de copropriété en français et en arabe : mentions obligatoires, rédaction des points d'ordre du jour, formulaire de pouvoir.",
     meta: "DOCUMENT · WORD & PDF · FR / AR",
-    image: "/images/espace-piscine.jpg",
-    imageAlt: "Espace commun d'une résidence",
+    image: PAINTED.appels.src,
+    imageAlt: PAINTED.appels.alt,
     sections: [
       {
         heading: "Les mentions qui comptent",
@@ -248,8 +249,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Modèle de PV d'assemblée générale de copropriété, FR et AR : présence, pouvoirs, quorum, votes en tantièmes, décisions, distribution et contestation.",
     meta: "DOCUMENT · WORD & PDF · FR / AR",
-    image: "/images/residence-hero.jpg",
-    imageAlt: "Résidence en copropriété, façade principale",
+    image: PAINTED.ag.src,
+    imageAlt: PAINTED.ag.alt,
     sections: [
       {
         heading: "Ce qu'un PV doit établir",

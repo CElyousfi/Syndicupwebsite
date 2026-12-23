@@ -7,7 +7,7 @@ import { SuArt } from "@/components/illustration";
 import { SectionHead, StepsRail } from "@/components/page-blocks";
 import { MAROC_PHOTOS, PhotoBand } from "@/components/photo-band";
 import { Scene } from "@/components/scene";
-import { SCENES } from "@/content/scenes";
+import { PAINTED } from "@/content/scenes";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/site";
 
@@ -87,7 +87,7 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
       <div className="border-t border-rule bg-white">
         <section className="shell section-pad">
           <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
-            <Scene scene={SCENES.annexe} variant="boxed" sizes="(max-width: 768px) 100vw, 580px" />
+            <Scene scene={PAINTED.annexes} sizes="(max-width: 768px) 100vw, 580px" />
             <div>
               <span className="kicker">RÉSIDENCE AL AMAL</span>
               <h2 className="h-section mt-4">Une vraie résidence, un vrai exercice.</h2>

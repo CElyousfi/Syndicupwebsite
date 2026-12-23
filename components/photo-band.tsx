@@ -1,9 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Cover } from "@/components/cover";
+import { PAINTED } from "@/content/scenes";
 import { href, type Locale } from "@/lib/i18n";
 
 /**
- * Une vraie photo du Maroc, pleine largeur, un voile sombre, et le message
+ * Une ville du Maroc, peinte et en boucle, pleine largeur, un voile sombre, et le message
  * « conçu ici ». Le même bloc que sur l'accueil, réutilisé sur les pages
  * intérieures pour que chacune respire un peu.
  */
@@ -35,15 +36,7 @@ export function PhotoBand({
   return (
     <section className={`shell pb-20 ${className}`}>
       <div className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-ink md:min-h-[520px]">
-        <Image
-          src={image}
-          alt={alt}
-          fill
-          sizes="(max-width: 1280px) 100vw, 1200px"
-          quality={95}
-          className="object-cover"
-          style={{ objectPosition: position }}
-        />
+        <Cover src={image} alt={alt} sizes="(max-width: 1280px) 100vw, 1200px" position={position} />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(16_18_22_/_0.78)_0%,rgb(16_18_22_/_0.45)_55%,rgb(16_18_22_/_0.1)_100%)]" />
         {city && (
           <span className="absolute end-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur-md">
@@ -72,30 +65,10 @@ export function PhotoBand({
 
 /** Les quatre villes, chacune avec son cadrage pour une bande large. */
 export const MAROC_PHOTOS = {
-  casablanca: {
-    image: "/images/maroc/casablanca-coucher-hd.jpg",
-    alt: "Toits de Casablanca au coucher du soleil, la mosquée Hassan II à l'horizon",
-    position: "center 40%",
-    city: "Casablanca",
-  },
-  rabat: {
-    image: "/images/maroc/rabat-kasbah-large-hd.jpg",
-    alt: "Rabat, la Kasbah des Oudayas au-dessus du Bouregreg",
-    position: "center 55%",
-    city: "Rabat",
-  },
-  marrakech: {
-    image: "/images/maroc/marrakech-koutoubia-hd.jpg",
-    alt: "Marrakech, la Koutoubia et les toits de la médina au coucher du soleil",
-    position: "center 45%",
-    city: "Marrakech",
-  },
-  tanger: {
-    image: "/images/maroc/tanger-baie-hd.jpg",
-    alt: "Tanger et sa baie au coucher du soleil, la médina blanche et le port",
-    position: "center 50%",
-    city: "Tanger",
-  },
+  casablanca: { image: PAINTED.casablanca.src, alt: PAINTED.casablanca.alt, position: "center 62%", city: "Casablanca" },
+  rabat: { image: PAINTED.rabat.src, alt: PAINTED.rabat.alt, position: "center 48%", city: "Rabat" },
+  marrakech: { image: PAINTED.marrakech.src, alt: PAINTED.marrakech.alt, position: "center 52%", city: "Marrakech" },
+  tanger: { image: PAINTED.tanger.src, alt: PAINTED.tanger.alt, position: "center 45%", city: "Tanger" },
 } as const;
 
 type CityPhoto = (typeof MAROC_PHOTOS)[keyof typeof MAROC_PHOTOS];

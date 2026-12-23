@@ -1,5 +1,5 @@
 // Pose dans public/media/v2 les vidéos et images animées des scènes peintes et
-// des films « En situation » (44 fichiers, 24 Mo), avant `next build`.
+// des films « En situation » (86 fichiers, 49 Mo), avant `next build`.
 //
 // Pourquoi au build : ces fichiers ont été produits hors du dépôt (déc. 2026)
 // et n'ont pas pu y être déposés. Ils tiennent dans UNE archive, vérifiée par
@@ -14,8 +14,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ARCHIVE = {
-  url: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KPt2Irzw1JtWTWVPuKFINSjv2H/25789c4d-a5ab-4fc9-ad04-cd41011df303.tar",
-  sha256: "32b1208252a301b289e96a8eea32ae317c70eebfe2fccaf78cc58eab0d031279",
+  url: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KPt2Irzw1JtWTWVPuKFINSjv2H/3efbdcd2-2790-4a6c-bd9e-06250a337045.tar",
+  sha256: "c41bef9e8090d70543fdbc1704e3a9bba74dc677153add3db3f822e9640230e0",
 };
 const OUT = path.join(process.cwd(), "public", "media", "v2");
 const STAMP = path.join(OUT, ".archive");

@@ -1,3 +1,5 @@
+import { BrandLine } from "@/components/brand-line";
+
 /**
  * Formes de marque — les grands rubans qui passent derrière les photos et les
  * fonds de section. Dessinées ici en SVG, jamais dans les images : c'est ce qui
@@ -41,12 +43,7 @@ export function BrandShape({
       aria-hidden="true"
       className={className}
     >
-      <path
-        d={PATHS[variant]}
-        stroke="currentColor"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-      />
+      <BrandLine d={PATHS[variant]} stroke="currentColor" strokeWidth={strokeWidth} duration={13} />
     </svg>
   );
 }
