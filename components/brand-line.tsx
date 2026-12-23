@@ -1,70 +1,64 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 
 /**
- * Un trait de marque vivant : le ruban cursif qui passe derrière les chiffres,
- * les bandeaux et les fonds de section. Il ne reste jamais figé — il se balance
- * à peine, et un reflet le parcourt d'un bout à l'autre, sans fin et sans
- * couture (le motif du reflet mesure exactement la longueur du tracé).
+ * Un trait de marque qui se dessine : le ruban cursif derrière les chiffres,
+ * les bandeaux et les fonds de section se trace d'un bout à l'autre chaque fois
+ * que son bloc arrive à l'écran, puis reste posé. Rien ne circule dedans.
  *
- * À poser dans un <svg>. En mouvement réduit, le trait reste immobile.
+ * À poser dans un <svg>. Sans JavaScript ou en mouvement réduit, le trait est
+ * simplement là, entier (règle du site : rien n'est masqué sans `data-motion`).
  */
 export function BrandLine({
   d,
   stroke,
   strokeWidth,
   transform,
-  glint = "#fff",
-  glintOpacity,
-  duration = 11,
+  duration = 2.6,
   delay = 0,
-  draw = false,
 }: {
   d: string;
   stroke: string;
   strokeWidth: number;
-  /** Retournement ou déplacement du tracé (attribut SVG) : le balancement se fait à l'intérieur. */
+  /** Retournement ou déplacement du tracé (attribut SVG). */
   transform?: string;
-  /** Couleur du reflet ; blanc par défaut. Derrière un texte blanc, prendre la teinte du fond : le texte reste lisible. */
-  glint?: string;
-  /** Opacité du reflet (0,34 par défaut). */
-  glintOpacity?: number;
-  /** Durée d'un passage du reflet, en secondes. */
+  /** Durée du tracé, en secondes. */
   duration?: number;
-  /** Décalage de départ, pour que deux traits voisins ne bougent jamais ensemble. */
+  /** Retard avant de commencer à tracer, en secondes. */
   delay?: number;
-  /** Le trait se trace à l'arrivée de son bloc (il lui faut un parent `data-watch`). */
-  draw?: boolean;
 }) {
+  const ref = useRef<SVGGElement>(null);
+
+  useEffect(() => {
+    const g = ref.current;
+    if (!g) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      g.dataset.drawn = "1";
+      return;
+    }
+    // On observe le <svg> entier : un tracé qui déborde de son cadre n'a pas de boîte fiable.
+    const target: Element = g.ownerSVGElement ?? g;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) g.dataset.drawn = "1";
+        // Sorti de l'écran : on réarme, le trait se retracera au prochain passage.
+        else delete g.dataset.drawn;
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <g transform={transform}>
       <g
+        ref={ref}
         className="brand-line"
-        style={
-          {
-            ["--line-t" as string]: `${duration}s`,
-            ["--line-d" as string]: `${-delay}s`,
-            ...(glintOpacity !== undefined ? { ["--glint-o" as string]: glintOpacity } : {}),
-          } as CSSProperties
-        }
+        style={{ ["--draw-t" as string]: `${duration}s`, ["--draw-d" as string]: `${delay}s` } as CSSProperties}
       >
-        <path
-          d={d}
-          pathLength={1}
-          className={draw ? "draw-path" : undefined}
-          stroke={stroke}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path
-          d={d}
-          pathLength={1}
-          className="brand-line-glint"
-          stroke={glint}
-          strokeWidth={strokeWidth * 0.46}
-          strokeLinecap="round"
-          fill="none"
-        />
+        <path d={d} pathLength={1} stroke={stroke} strokeWidth={strokeWidth} strokeLinecap="round" fill="none" />
       </g>
     </g>
   );

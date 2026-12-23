@@ -1,4 +1,4 @@
-import { PAINTED } from "../scenes";
+import { ART } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const articles: SiteContent["articles"] = {
@@ -9,8 +9,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Ce que le Décret 2.23.700 exige d'un syndic : documents à produire, calendrier, erreurs coûteuses, ordre de mise en conformité — et ce qui reste à confirmer juridiquement.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · LECTURE 9 MIN · FR / AR",
-    image: PAINTED.journal.src,
-    imageAlt: PAINTED.journal.alt,
+    image: ART["art-decret"].src,
+    imageAlt: ART["art-decret"].alt,
     sections: [
       {
         heading: "Ce qui change vraiment",
@@ -70,8 +70,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "États de situation, états de mouvement, états par lot : à quoi sert chaque annexe des comptes de copropriété, qui la lit, et ce qui la rend contestable.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · LECTURE 7 MIN · FR / AR",
-    image: PAINTED.annexes.src,
-    imageAlt: PAINTED.annexes.alt,
+    image: ART["art-annexes"].src,
+    imageAlt: ART["art-annexes"].alt,
     sections: [
       {
         heading: "La logique d'ensemble",
@@ -139,8 +139,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Les 14 opérations à mener avant l'assemblée générale de clôture, dans l'ordre : rapprochements, justificatifs, lettrage, annexes, convocation, feuille de présence, PV.",
     meta: "MIS À JOUR LE 8 SEPT. 2026 · À IMPRIMER · FR / AR",
-    image: PAINTED.cloture.src,
-    imageAlt: PAINTED.cloture.alt,
+    image: ART["art-cloture"].src,
+    imageAlt: ART["art-cloture"].alt,
     sections: [
       {
         heading: "Avant la clôture des comptes",
@@ -203,8 +203,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Modèle de convocation d'AG de copropriété en français et en arabe : mentions obligatoires, rédaction des points d'ordre du jour, formulaire de pouvoir.",
     meta: "DOCUMENT · WORD & PDF · FR / AR",
-    image: PAINTED.appels.src,
-    imageAlt: PAINTED.appels.alt,
+    image: ART["art-convocation"].src,
+    imageAlt: ART["art-convocation"].alt,
     sections: [
       {
         heading: "Les mentions qui comptent",
@@ -249,8 +249,8 @@ export const articles: SiteContent["articles"] = {
     metaDescription:
       "Modèle de PV d'assemblée générale de copropriété, FR et AR : présence, pouvoirs, quorum, votes en tantièmes, décisions, distribution et contestation.",
     meta: "DOCUMENT · WORD & PDF · FR / AR",
-    image: PAINTED.ag.src,
-    imageAlt: PAINTED.ag.alt,
+    image: ART["art-pv"].src,
+    imageAlt: ART["art-pv"].alt,
     sections: [
       {
         heading: "Ce qu'un PV doit établir",

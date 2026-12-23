@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductIcon, UiIcon } from "@/components/icons";
 import { PageHero, SectionHead, StepsRail } from "@/components/page-blocks";
-import { MAROC_PHOTOS, PhotoBand } from "@/components/photo-band";
-import { PAINTED } from "@/content/scenes";
+import { PhotoBand } from "@/components/photo-band";
+import { ART } from "@/content/scenes";
 import { getContent, href, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -46,7 +46,7 @@ export default async function FeaturesPage({
         kicker={f.crumb}
         title={f.title}
         lede={f.lede}
-        scene={PAINTED.appels}
+        scene={ART["page-fonctionnalites"]}
         email={{ label: c.cta.emailLabel, placeholder: c.cta.emailPlaceholder, cta: c.common.demoCta }}
       />
 
@@ -102,7 +102,8 @@ export default async function FeaturesPage({
       <PhotoBand
         locale={l}
         copy={{ kicker: c.home.placeKicker, title: c.home.placeTitle, body: c.home.placeBody, cta: c.home.placeCta }}
-        {...MAROC_PHOTOS.tanger}
+        image={c.home.placeImage}
+        alt={c.home.placeImageAlt}
       />
     </>
   );

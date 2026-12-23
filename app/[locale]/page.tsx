@@ -422,7 +422,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       </div>
 
-      {/* ── 14 bis · Confiance : la ville en pleine largeur, les garanties par-dessus ── */}
+      {/* ── 14 bis · Confiance : 5 immeubles, chacun sous sa cloche, en pleine largeur ; les garanties par-dessus ── */}
       <section className="relative overflow-hidden bg-ink text-white">
         <Image
           src={h.trustImage}

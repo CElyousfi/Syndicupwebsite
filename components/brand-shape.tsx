@@ -43,7 +43,7 @@ export function BrandShape({
       aria-hidden="true"
       className={className}
     >
-      <BrandLine d={PATHS[variant]} stroke="currentColor" strokeWidth={strokeWidth} duration={13} />
+      <BrandLine d={PATHS[variant]} stroke="currentColor" strokeWidth={strokeWidth} duration={2.8} />
     </svg>
   );
 }

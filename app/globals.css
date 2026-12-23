@@ -992,17 +992,13 @@
     width: min(100vw, 1440px, max(900px, calc((100svh - 380px) * 1.78)));
   }
   /* Sur téléphone et tablette, le fold s'arrête avec son contenu : le film suit
-     le bouton sans vide, un peu plus large que l'écran pour grossir la scène
-     (les bords de l'image sont blancs, rien d'utile n'est rogné). */
+     le bouton sans vide, à la largeur exacte de l'écran. La résidence en coupe
+     occupe toute l'image (le palmier à gauche, Dari et son registre à droite) :
+     rien ne doit être rogné. */
   @media (max-width: 1023px) {
     .hero-film-video {
       width: 100vw;
       max-width: none;
-    }
-  }
-  @media (max-width: 639px) {
-    .hero-film-video {
-      width: 112vw;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1770,7 +1766,7 @@ html[data-motion] [data-chips="on"] > .hero-chip {
 @media (min-width: 1024px) {
   /* Une colonne sur deux descend : le mur respire, comme une planche-contact. */
   .story-wall > li:nth-child(even) {
-    margin-top: 44px;
+    margin-top: 0;
   }
 }
 .story-play {
@@ -2053,44 +2049,19 @@ html[data-motion] [data-chips="on"] > .hero-chip {
   }
 }
 
-/* ── Traits de marque vivants (components/brand-line.tsx) ───────────────────
-   Le ruban se balance à peine ; un reflet le parcourt sans fin. Le motif du
-   reflet (0.14 + 0.86) mesure exactement la longueur du tracé (pathLength 1) :
-   la boucle n'a pas de couture. */
-.brand-line {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
+/* ── Traits de marque qui se dessinent (components/brand-line.tsx) ──────────
+   Le tracé mesure 1 (pathLength) : un tiret de 1 décalé de 1,06 le cache en
+   entier, bout rond compris ; à 0 il est tracé. Il se retrace à chaque arrivée
+   à l'écran. Sans `data-motion`, il est simplement là. */
+.brand-line path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
 }
-.brand-line-glint {
-  stroke-dasharray: 0.14 0.86;
-  stroke-dashoffset: 1;
-  stroke-opacity: 0;
+html[data-motion] .brand-line:not([data-drawn]) path {
+  stroke-dashoffset: 1.06;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .brand-line {
-    animation: brand-sway calc(var(--line-t, 11s) * 1.6) ease-in-out var(--line-d, 0s) infinite alternate;
-  }
-  .brand-line-glint {
-    stroke-opacity: var(--glint-o, 0.34);
-    animation: brand-glint var(--line-t, 11s) linear var(--line-d, 0s) infinite;
-  }
-  .brand-line-glint-wide {
-    stroke-opacity: 0.22;
-    animation-duration: 19s;
-  }
-}
-@keyframes brand-glint {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes brand-sway {
-  from {
-    transform: rotate(-1.8deg) scale(1);
-  }
-  to {
-    transform: rotate(1.8deg) scale(1.035);
-  }
+html[data-motion] .brand-line[data-drawn] path {
+  transition: stroke-dashoffset var(--draw-t, 2.6s) cubic-bezier(0.33, 1, 0.68, 1) var(--draw-d, 0s);
 }
 
 /* ── Scènes peintes, suite ──────────────────────────────────────────────────
@@ -2305,7 +2276,7 @@ html[data-motion] .scene-live[data-chips="1"] > .scene-chip {
 }
 @media (min-width: 1024px) {
   .story-wall > li:nth-child(even) {
-    margin-top: 44px;
+    margin-top: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2338,4 +2309,95 @@ html[data-motion] .scene-live[data-chips="1"] > .scene-chip {
 }
 .portfolio-card .portfolio-card-body > span {
   color: var(--color-ink, #201f23);
+}
+
+/* ── « En situation » : le rail (une seule ligne, qu'on tire ou qu'on fait défiler) ── */
+.story-rail {
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  padding-top: 10px; /* la carte survolée se soulève sans être rognée */
+}
+.story-rail[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+.story-rail[data-dragging] .story-card {
+  pointer-events: none;
+}
+.story-rail .story-card {
+  cursor: inherit;
+}
+.story-rail:not([data-dragging]) .story-card {
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  /* Le bord où il reste des films s'estompe : on voit qu'il y a une suite. */
+  .story-rail-wrap[data-end="false"] .story-rail {
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 90px), transparent 100%);
+  }
+  .story-rail-wrap[data-start="false"][data-end="true"] .story-rail {
+    mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 100%);
+  }
+  .story-rail-wrap[data-start="false"][data-end="false"] .story-rail {
+    mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
+  }
+}
+.story-arrow {
+  display: inline-flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline-strong);
+  background: #fff;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    translate 0.2s ease,
+    opacity 0.2s ease;
+}
+.story-arrow:hover:not(:disabled) {
+  translate: 0 -1px;
+  background: var(--color-lime);
+}
+.story-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── Peintures fixes : un lent travelling, propre à chaque image ───────────────
+   (components/art-drift.ts donne à chacune son instant de départ et son côté.)
+   Posée à même la page, la peinture part de sa taille exacte : ses bords sont
+   blancs sur blanc. Dans un cadre qu'elle remplit, elle part déjà agrandie,
+   pour ne jamais découvrir un bord. */
+.scene-still > div {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-drift {
+    animation: art-drift 17s ease-in-out var(--art-d, 0s) infinite alternate;
+    will-change: transform;
+  }
+  .art-drift.art-cover {
+    animation-name: art-cover-drift;
+    animation-duration: 23s;
+  }
+}
+@keyframes art-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.05) translate3d(calc(var(--art-x, 1) * 0.9%), -0.9%, 0);
+  }
+}
+@keyframes art-cover-drift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(calc(var(--art-x, 1) * 1.3%), -1%, 0);
+  }
 }

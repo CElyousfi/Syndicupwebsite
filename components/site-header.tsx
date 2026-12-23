@@ -13,8 +13,12 @@ import { whatsappHref } from "@/lib/site";
 
 type MenuKey = "features" | "who" | "resources" | "all" | null;
 
-/** Les pages dont le fold est une photo pleine page : l'en-tête s'y pose en blanc. */
-const PHOTO_HERO_PATHS = ["/a-propos", "/tarifs", "/contact", "/securite", "/ressources"];
+/**
+ * Les pages dont le fold est une photo sombre pleine page : l'en-tête s'y pose
+ * en blanc. Plus aucune depuis déc. 2026 (chaque page a sa peinture, sur fond
+ * clair) ; la liste reste pour une page qui reprendrait un fond photo.
+ */
+const PHOTO_HERO_PATHS: string[] = [];
 
 /** Au-dessus de cette largeur la navigation complète tient sans passer à la ligne. */
 const WIDE_BREAKPOINT = 1060;

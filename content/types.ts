@@ -258,6 +258,9 @@ export interface StoriesBlock {
   seek: string;
   /** Filtre par langue : « Toutes ». */
   all: string;
+  /** Flèches du rail. */
+  prev: string;
+  next: string;
   /** Mention des films qui ne sont pas en français : « sous-titré en français ». */
   subtitled: string;
   items: Story[];
@@ -684,8 +687,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     /** Faits sous le chapô : essai, TTC, remise fondateur… */
     facts: { k: string; v: string }[];
@@ -826,8 +827,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     facts: { k: string; v: string }[];
     diagram: {
@@ -857,8 +856,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     pillarKicker: string;
     pillarTitle: string;
@@ -931,8 +928,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     image: string;
     imageAlt: string;
     lede: string;
@@ -951,8 +946,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     whatsappTitle: string;
     whatsappBody: string;

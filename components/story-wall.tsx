@@ -6,7 +6,8 @@ import type { StoriesBlock, Story } from "@/content/types";
 import { href, type Locale } from "@/lib/i18n";
 
 /**
- * « En situation » : un mur de courts films verticaux, un par métier.
+ * « En situation » : une seule ligne de courts films verticaux, qu'on fait
+ * défiler (souris : on attrape et on tire, ou les flèches ; doigt : on glisse).
  *
  * Sur le mur, chaque carte est muette : elle joue au survol (ordinateur) ou
  * quand elle est bien à l'écran (téléphone, une seule à la fois), avec la
@@ -28,6 +29,57 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
   const [lang, setLang] = useState<string | null>(null);
   const langs = stories.items.map((s) => s.lang).filter((l, i, all) => all.indexOf(l) === i);
   const shown = lang ? stories.items.filter((s) => s.lang === lang) : stories.items;
+
+  // Le rail : une seule ligne de films. À la souris on l'attrape et on le tire ;
+  // au doigt c'est le défilement natif ; les 2 flèches avancent de 2 cartes.
+  const rail = useRef<HTMLUListElement>(null);
+  const grab = useRef({ down: false, moved: false, x: 0, left: 0 });
+  const [dragging, setDragging] = useState(false);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const measure = useCallback(() => {
+    const el = rail.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft > el.scrollWidth - el.clientWidth - 8 });
+  }, []);
+  useEffect(() => {
+    const el = rail.current;
+    if (el) el.scrollLeft = 0;
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [lang, measure]);
+
+  const step = (dir: 1 | -1) => {
+    const el = rail.current;
+    const card = el?.querySelector<HTMLElement>("li");
+    if (!el || !card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + 24) * 2, behavior: "smooth" });
+  };
+  const onRailDown = (e: React.PointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !rail.current) return;
+    grab.current = { down: true, moved: false, x: e.clientX, left: rail.current.scrollLeft };
+  };
+  const onRailMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const g = grab.current;
+    const el = rail.current;
+    if (!g.down || !el) return;
+    const dx = e.clientX - g.x;
+    if (!g.moved && Math.abs(dx) > 6) {
+      g.moved = true;
+      el.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    if (g.moved) el.scrollLeft = g.left - dx;
+  };
+  const onRailUp = () => {
+    const g = grab.current;
+    g.down = false;
+    if (!g.moved) return;
+    setDragging(false);
+    // Le clic qui suit un tirage n'ouvre pas de film.
+    window.setTimeout(() => (g.moved = false), 0);
+  };
   const videos = useRef(new Map<string, HTMLVideoElement>());
   const cards = useRef(new Map<string, HTMLElement>());
   const opener = useRef<HTMLElement | null>(null);
@@ -96,9 +148,25 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
           ))}
         </div>
       )}
-      <ul className="story-wall -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+      <div className="story-rail-wrap" data-start={edge.start} data-end={edge.end}>
+      <ul
+        ref={rail}
+        className="story-wall story-rail -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 [scrollbar-width:none] lg:mx-0 lg:snap-none lg:gap-6 lg:px-0 [&::-webkit-scrollbar]:hidden"
+        data-dragging={dragging || undefined}
+        onScroll={measure}
+        onPointerDown={onRailDown}
+        onPointerMove={onRailMove}
+        onPointerUp={onRailUp}
+        onPointerCancel={onRailUp}
+        onClickCapture={(e) => {
+          if (grab.current.moved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+      >
         {shown.map((s) => (
-          <li key={s.id} className="story-item w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-[calc((100%-72px)/4)] lg:max-w-none">
+          <li key={s.id} className="story-item w-[72%] max-w-[320px] shrink-0 snap-center sm:w-[44%] lg:w-[22%] lg:max-w-none">
             <button
               type="button"
               ref={(el) => {
@@ -154,7 +222,22 @@ export function StoryWall({ stories, locale }: { stories: StoriesBlock; locale: 
           </li>
         ))}
       </ul>
-      <p className="mt-9 text-center text-[13px] leading-[1.5] text-soft">{stories.note}</p>
+      </div>
+      <div className="mt-6 flex items-center justify-between gap-6">
+        <p className="text-[13px] leading-[1.5] text-soft">{stories.note}</p>
+        <div className="hidden shrink-0 gap-2 lg:flex">
+          <button type="button" className="story-arrow" aria-label={stories.prev} disabled={edge.start} onClick={() => step(-1)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M10 2.5 4.5 8 10 13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button type="button" className="story-arrow" aria-label={stories.next} disabled={edge.end} onClick={() => step(1)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m6 2.5 5.5 5.5L6 13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
       {open && <StoryPlayer story={open} stories={stories} locale={locale} onClose={close} />}
     </div>

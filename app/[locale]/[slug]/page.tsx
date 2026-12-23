@@ -14,7 +14,7 @@ import {
   StatTiles,
   StepsRail,
 } from "@/components/page-blocks";
-import { PhotoBand, photoFor } from "@/components/photo-band";
+import { PhotoBand } from "@/components/photo-band";
 import { SceneLive } from "@/components/scene-live";
 import { PAGE_SCENE } from "@/content/scenes";
 import { DETAIL_SLUGS, type DetailSlug } from "@/content/types";
@@ -136,11 +136,12 @@ export default async function DetailPage({
         </div>
       </section>
 
-      {/* ── Conçu au Maroc : une vraie photo entre les chiffres et les profils ── */}
+      {/* ── Conçu au Maroc : la rue peinte, entre les chiffres et les profils ── */}
       <PhotoBand
         locale={l}
         copy={{ kicker: c.home.placeKicker, title: c.home.placeTitle, body: c.home.placeBody, cta: c.home.placeCta }}
-        {...photoFor(slug)}
+        image={c.home.placeImage}
+        alt={c.home.placeImageAlt}
       />
 
       {/* ── Pour qui ────────────────────────────────────────────────────── */}

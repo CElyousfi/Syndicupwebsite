@@ -5,6 +5,7 @@ import { CityGrid } from "@/components/city-grid";
 import { UiIcon } from "@/components/icons";
 import { PageHero, SectionHead } from "@/components/page-blocks";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         kicker={a.crumb}
         title={a.title}
         lede={a.lede}
-        photo={{ image: a.heroImage, alt: a.heroImageAlt }}
+        scene={ART["about-hero"]}
       />
 
       <section className="shell section-pad">

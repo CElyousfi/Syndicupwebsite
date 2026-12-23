@@ -5,9 +5,9 @@ import { DemoForm } from "@/components/demo-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { SuArt } from "@/components/illustration";
 import { SectionHead, StepsRail } from "@/components/page-blocks";
-import { MAROC_PHOTOS, PhotoBand } from "@/components/photo-band";
+import { PhotoBand } from "@/components/photo-band";
 import { Scene } from "@/components/scene";
-import { PAINTED } from "@/content/scenes";
+import { ART } from "@/content/scenes";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/site";
 
@@ -80,14 +80,15 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
       <PhotoBand
         locale={l}
         copy={{ kicker: c.home.placeKicker, title: c.home.placeTitle, body: c.home.placeBody, cta: c.home.placeCta }}
-        {...MAROC_PHOTOS.marrakech}
+        image={c.home.placeImage}
+        alt={c.home.placeImageAlt}
       />
 
       {/* ── La résidence de démonstration ───────────────────────────────── */}
       <div className="border-t border-rule bg-white">
         <section className="shell section-pad">
           <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
-            <Scene scene={PAINTED.annexes} sizes="(max-width: 768px) 100vw, 580px" />
+            <Scene scene={ART["demo-residence"]} sizes="(max-width: 768px) 100vw, 580px" />
             <div>
               <span className="kicker">RÉSIDENCE AL AMAL</span>
               <h2 className="h-section mt-4">Une vraie résidence, un vrai exercice.</h2>

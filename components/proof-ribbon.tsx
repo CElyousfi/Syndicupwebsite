@@ -1,14 +1,15 @@
 "use client";
 
 import { BrandLine } from "@/components/brand-line";
+import { SCRIBBLES } from "@/components/brand-paths";
 import { Cover } from "@/components/cover";
 import { useDragMarquee } from "@/components/use-drag-marquee";
 import type { Stat } from "@/content/types";
 
 /**
- * Ruban de preuves : des cartes arrondies qui défilent en continu — deux
- * scènes peintes qui tournent en boucle, puis une grande carte de couleur qui
- * porte un chiffre du produit.
+ * Ruban de preuves : des cartes arrondies qui défilent en continu — une
+ * peinture, puis la grande carte de couleur qui porte le chiffre que cette
+ * peinture raconte (12 feuilles pour « 12/12 », un sablier pour « 48 h »…).
  * On peut l'attraper à la souris et le tirer dans les deux sens.
  *
  * Chaque carte-chiffre est posée sur une couleur pleine, avec la boucle de
@@ -20,35 +21,25 @@ import type { Stat } from "@/content/types";
  * Recette de la référence, relevée dans ses SVG : une carte carrée, un
  * dégradé de deux nuances d'une même teinte, puis UN long gribouillis cursif
  * (trait de ~32 sur 256, bouts ronds) dans une troisième nuance de la même
- * teinte, qui déborde du cadre. Trois teintes en rotation ; le gribouillis
- * est retourné d'une carte à l'autre pour ne jamais se répéter à l'identique.
+ * teinte, qui déborde du cadre. Trois teintes en rotation ; chaque carte a
+ * son propre dessin (components/brand-paths.ts), qui se trace quand elle
+ * entre à l'écran.
  */
 const STAT_TONES = [
-  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", glint: "#1b7049", text: "text-white" },
-  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", glint: "#ffffff", text: "text-ink" },
-  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", glint: "#3f6771", text: "text-white" },
+  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", text: "text-white" },
+  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", text: "text-ink" },
+  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", text: "text-white" },
 ] as const;
-
-const SCRIBBLE =
-  "M -60 70 C 30 -40 150 10 128 100 C 106 190 -20 220 26 140 C 72 60 210 20 240 110 C 270 200 160 310 92 250 C 24 190 120 100 330 150";
-
-const SCRIBBLE_FLIP = ["", "scale(-1 1) translate(-256 0)", "rotate(180 128 128)", "scale(1 -1) translate(0 -256)", ""] as const;
 
 type Photo = { image: string; alt: string };
 type Card = { kind: "photo"; photo: Photo } | { kind: "stat"; stat: Stat; index: number };
 
-/** Deux photos, un chiffre, deux photos, un chiffre… les photos tournent. */
+/** Une peinture, puis le chiffre qu'elle raconte : la photo n° i précède le chiffre n° i. */
 function interleave(stats: Stat[], photos: Photo[]): Card[] {
   const cards: Card[] = [];
-  let p = 0;
-  const next = (): Card => {
-    const photo = photos[p % photos.length] as Photo;
-    p += 1;
-    return { kind: "photo", photo };
-  };
   stats.forEach((stat, i) => {
-    cards.push(next(), next());
-    cards.push({ kind: "stat", stat, index: i });
+    const photo = photos[i % photos.length] as Photo;
+    cards.push({ kind: "photo", photo }, { kind: "stat", stat, index: i });
   });
   return cards;
 }
@@ -86,14 +77,10 @@ export function ProofRibbon({ stats, photos }: { stats: Stat[]; photos: Photo[] 
               </defs>
               <rect width="256" height="256" fill={`url(#stat-g-${card.index}-${duplicate ? "b" : "a"})`} />
               <BrandLine
-                d={SCRIBBLE}
-                transform={SCRIBBLE_FLIP[card.index % SCRIBBLE_FLIP.length]}
+                d={SCRIBBLES[card.index % SCRIBBLES.length]!}
                 stroke={STAT_TONES[card.index % STAT_TONES.length]!.stroke}
                 strokeWidth={32}
-                glint={STAT_TONES[card.index % STAT_TONES.length]!.glint}
-                glintOpacity={0.6}
-                duration={9 + (card.index % 3) * 2}
-                delay={card.index * 1.7}
+                duration={2.4}
               />
             </svg>
             <span className="relative flex items-baseline gap-1.5">

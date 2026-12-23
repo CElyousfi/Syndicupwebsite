@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandLine } from "@/components/brand-line";
+import { scribbleFor } from "@/components/brand-paths";
 import { DemoEmailForm } from "@/components/demo-email-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { UiIcon, type UiIconName } from "@/components/icons";
@@ -256,14 +257,11 @@ export interface Stat {
 }
 
 const STAT_TONES = [
-  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", glint: "#1b7049", text: "text-white" },
-  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", glint: "#ffffff", text: "text-ink" },
-  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", glint: "#3f6771", text: "text-white" },
-  { from: "#4c6c5a", to: "#5c7f6b", stroke: "#6f927e", glint: "#4c6c5a", text: "text-white" },
+  { from: "#1b7049", to: "#25905f", stroke: "#2f9f6a", text: "text-white" },
+  { from: "#e6f59a", to: "#d3ec6e", stroke: "#eef9bd", text: "text-ink" },
+  { from: "#3f6771", to: "#52818c", stroke: "#6493a0", text: "text-white" },
+  { from: "#4c6c5a", to: "#5c7f6b", stroke: "#6f927e", text: "text-white" },
 ] as const;
-
-const SCRIBBLE =
-  "M -60 70 C 30 -40 150 10 128 100 C 106 190 -20 220 26 140 C 72 60 210 20 240 110 C 270 200 160 310 92 250 C 24 190 120 100 330 150";
 
 export function StatTiles({ stats, id }: { stats: Stat[]; id: string }) {
   return (
@@ -284,7 +282,7 @@ export function StatTiles({ stats, id }: { stats: Stat[]; id: string }) {
                 </linearGradient>
               </defs>
               <rect width="256" height="256" fill={`url(#${gid})`} />
-              <BrandLine d={SCRIBBLE} transform={i % 2 ? "scale(-1 1) translate(-256 0)" : undefined} stroke={t.stroke} strokeWidth={32} glint={t.glint} glintOpacity={0.6} duration={9 + (i % 3) * 2} delay={i * 1.7} />
+              <BrandLine d={scribbleFor(id, i)} stroke={t.stroke} strokeWidth={32} duration={2.4} delay={i * 0.12} />
             </svg>
             <span className="relative flex items-baseline gap-1.5">
               <span className="tnum text-[46px] font-bold leading-none tracking-[-0.03em]" data-count>

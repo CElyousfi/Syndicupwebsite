@@ -5,6 +5,7 @@ import { UiIcon } from "@/components/icons";
 import { AudienceGrid, PageHero, SectionHead } from "@/components/page-blocks";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/site";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -42,7 +43,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         title={ct.title}
         lede={ct.lede}
         facts={ct.hours}
-        photo={{ image: ct.heroImage, alt: ct.heroImageAlt, position: "60% 55%" }}
+        scene={ART["page-contact"]}
       />
 
       <section className="shell section-pad">

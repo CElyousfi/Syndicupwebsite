@@ -1,10 +1,12 @@
 import { BrandLine } from "@/components/brand-line";
+import { BAND_LINES } from "@/components/brand-paths";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UiIcon } from "@/components/icons";
 import { MiniFaq, PageHero, SectionHead, StepsRail } from "@/components/page-blocks";
 import { getContent, href, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -48,7 +50,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         title={t.title}
         lede={t.lede}
         facts={t.facts}
-        photo={{ image: t.heroImage, alt: t.heroImageAlt, position: "40% 45%" }}
+        scene={ART["page-tarifs"]}
       />
 
       {/* ── Les quatre plans ────────────────────────────────────────────── */}
@@ -237,7 +239,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 </linearGradient>
               </defs>
               <rect width="1200" height="520" fill="url(#founder-bg)" />
-              <BrandLine d="M -120 380 C 120 60 380 40 420 260 C 460 480 160 520 260 300 C 360 80 700 -60 820 180 C 940 420 640 560 720 340 C 800 120 1120 60 1320 260" stroke="#2f9f6a" strokeWidth={92} glint="#1b7049" glintOpacity={0.5} duration={16} />
+              <BrandLine d={BAND_LINES.founder} stroke="#2f9f6a" strokeWidth={92} duration={3} />
             </svg>
             <div className="relative">
               <span className="mono text-[11.5px] tracking-[0.08em] text-lime">{t.founderKicker}</span>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { UiIcon, type UiIconName } from "@/components/icons";
 import { PageHero } from "@/components/page-blocks";
 import { getContent, href, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -46,7 +47,7 @@ export default async function ResourcesPage({
         kicker={r.crumb}
         title={r.title}
         lede={r.lede}
-        photo={{ image: r.heroImage, alt: r.heroImageAlt, position: "center 0%" }}
+        scene={ART["page-ressources"]}
       />
 
       {/* ── Le guide pilier ─────────────────────────────────────────────── */}

@@ -1,4 +1,4 @@
-import { cityStill, PAINTED } from "../scenes";
+import { ART, PAINTED } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const home: SiteContent["home"] = {
@@ -28,20 +28,13 @@ export const home: SiteContent["home"] = {
       { label: "Essai", value: "30 jours sur vos vraies données, sans engagement", href: "/demo" },
     ],
   },
-  // Le ruban : 12 scènes peintes qui tournent en boucle (les 4 villes, 8 situations du produit).
+  // Le ruban : une peinture par chiffre, dans l'ordre de `stats` — chacune précède le chiffre qu'elle raconte.
   statPhotos: [
-    { image: PAINTED.rabat.src, alt: PAINTED.rabat.alt },
-    { image: PAINTED.residents.src, alt: PAINTED.residents.alt },
-    { image: PAINTED.gardien.src, alt: PAINTED.gardien.alt },
-    { image: PAINTED.casablanca.src, alt: PAINTED.casablanca.alt },
-    { image: PAINTED.ag.src, alt: PAINTED.ag.alt },
-    { image: PAINTED.lcd.src, alt: PAINTED.lcd.alt },
-    { image: PAINTED.marrakech.src, alt: PAINTED.marrakech.alt },
-    { image: PAINTED.emmenagement.src, alt: PAINTED.emmenagement.alt },
-    { image: PAINTED.annexes.src, alt: PAINTED.annexes.alt },
-    { image: PAINTED.tanger.src, alt: PAINTED.tanger.alt },
-    { image: PAINTED.appels.src, alt: PAINTED.appels.alt },
-    { image: PAINTED.multi.src, alt: PAINTED.multi.alt },
+    { image: ART["stat-annexes"].src, alt: ART["stat-annexes"].alt },
+    { image: ART["stat-budget"].src, alt: ART["stat-budget"].alt },
+    { image: ART["stat-pv"].src, alt: ART["stat-pv"].alt },
+    { image: ART["stat-justif"].src, alt: ART["stat-justif"].alt },
+    { image: ART["stat-langues"].src, alt: ART["stat-langues"].alt },
   ],
   stats: [
     { kicker: "CONFORMITÉ", value: "12/12", caption: "Annexes du décret générées" },
@@ -143,13 +136,14 @@ export const home: SiteContent["home"] = {
     lede: "SyndicUp donne une mémoire à votre résidence : chaque paiement, chaque dépense, chaque décision d'AG est tracée, et Dari répond aux copropriétaires à toute heure.",
     cta: "Réserver une démo",
     film: {
-      // v4 (23 déc. 2026) : nouvelle animation, en boucle sans couture (la dernière image est la première).
-      mp4: "/media/v2/fold-residence-v4.mp4",
-      poster: "/media/v2/fold-residence-v4-poster.jpg",
-      animAvif: "/media/v2/fold-residence-v4-anim.avif",
-      animWebp: "/media/v2/fold-residence-v4-anim.webp",
+      // v5 (23 déc. 2026) : la résidence vue en coupe — le produit raconté en une image.
+      // Boucle sans couture (la dernière image est la première).
+      mp4: "/media/v2/fold-residence-v5.mp4",
+      poster: "/media/v2/fold-residence-v5-poster.jpg",
+      animAvif: "/media/v2/fold-residence-v5-anim.avif",
+      animWebp: "/media/v2/fold-residence-v5-anim.webp",
       label:
-        "Devant leur résidence, 4 copropriétaires s'énervent : une facture à la main, un doigt pointé vers l'immeuble, un téléphone qui ne répond pas. À côté, un 5e, calme, regarde son téléphone : Dari, l'assistant SyndicUp, lui répond.",
+        "Une résidence vue en coupe, comme une maison de poupée : une copropriétaire paie depuis son canapé, l'assemblée vote à main levée, la gestionnaire tient le registre, le gardien photographie une fuite près de l'ascenseur, un jeune couple emménage, un voisin lit sa réponse sur son téléphone. Un même ruban vert traverse toutes les pièces et dépose chaque geste — une enveloppe, un reçu, une clé, un vote — dans le registre que Dari, l'assistant SyndicUp, tamponne.",
     },
     // Les mêmes chiffres que les maquettes et la boucle « Saisi une fois » (résidence de démonstration).
     chips: [
@@ -439,8 +433,8 @@ export const home: SiteContent["home"] = {
   placeTitle: "Pensé au Maroc, pour les copropriétés d'ici.",
   placeBody:
     "Le Décret 2.23.700, les AG en 2 langues, les charges en dirhams, les fournisseurs du quartier : SyndicUp n'est pas un logiciel étranger adapté. Il est né dans un immeuble de 48 lots à Casablanca, et il est construit avec ceux qui gèrent.",
-  placeImage: cityStill("casablanca"),
-  placeImageAlt: PAINTED.casablanca.alt,
+  placeImage: ART["band-maroc"].src,
+  placeImageAlt: ART["band-maroc"].alt,
   placeCta: "Notre histoire",
 
   trustKicker: "CONFIANCE",
@@ -448,8 +442,8 @@ export const home: SiteContent["home"] = {
   trustBody:
     "Une plateforme de gestion tient les chiffres de centaines de familles. Elle se construit comme une banque : isolée, chiffrée, et vérifiable.",
   trustCta: "Comment nous protégeons vos données",
-  trustImage: cityStill("casablanca"),
-  trustImageAlt: PAINTED.casablanca.alt,
+  trustImage: ART.trust.src,
+  trustImageAlt: ART.trust.alt,
   trust: [
     { icon: "server", k: "Hébergement", v: "Francfort, Union européenne", desc: "Application et base de données dans le même centre ; sauvegardes restaurées pour de vrai, pas seulement prises." },
     { icon: "lock", k: "Chiffrement", v: "En transit et au repos", desc: "TLS partout ; chaque facture servie par un lien signé, à durée limitée." },
@@ -464,32 +458,32 @@ export const home: SiteContent["home"] = {
   portfolio: [
     {
       href: "/pour-syndic-benevole",
-      image: PAINTED.benevole.src,
-      imageAlt: PAINTED.benevole.alt,
+      image: ART["folio-benevole"].src,
+      imageAlt: ART["folio-benevole"].alt,
       title: "Syndic bénévole",
     },
     {
       href: "/pour-cabinet-syndic",
-      image: PAINTED.cabinet.src,
-      imageAlt: PAINTED.cabinet.alt,
+      image: ART["folio-cabinet"].src,
+      imageAlt: ART["folio-cabinet"].alt,
       title: "Cabinet de syndic",
     },
     {
       href: "/pour-promoteurs",
-      image: PAINTED.emmenagement.src,
-      imageAlt: PAINTED.emmenagement.alt,
+      image: ART["folio-promoteur"].src,
+      imageAlt: ART["folio-promoteur"].alt,
       title: "Promoteurs",
     },
     {
       href: "/multi-residences-cabinets",
-      image: PAINTED.multi.src,
-      imageAlt: PAINTED.multi.alt,
+      image: ART["folio-multi"].src,
+      imageAlt: ART["folio-multi"].alt,
       title: "Multi-résidences",
     },
     {
       href: "/location-courte-duree",
-      image: PAINTED.lcd.src,
-      imageAlt: PAINTED.lcd.alt,
+      image: ART["folio-lcd"].src,
+      imageAlt: ART["folio-lcd"].alt,
       title: "Location courte durée",
     },
   ],
@@ -558,6 +552,8 @@ export const home: SiteContent["home"] = {
     title: "8 scènes d'immeubles ordinaires.",
     lede: "Une charge qu'on ne comprend pas, un paiement depuis le palier, des clés à remettre, une fuite. 15 secondes chacune, là où ça se passe : en français, en darija, en anglais ou en espagnol.",
     all: "Toutes",
+    prev: "Films précédents",
+    next: "Films suivants",
     subtitled: "sous-titré en français",
     note: "Mises en scène : personnages et images générés par IA. Ce ne sont pas des témoignages de clients.",
     soundOn: "Activer le son",
@@ -592,7 +588,7 @@ export const home: SiteContent["home"] = {
       {
         id: "paiement",
         lang: "Darija",
-        mp4: "/media/v2/film-paiement-v1.mp4",
+        mp4: "/media/v2/film-paiement-v2.mp4",
         poster: "/media/v2/film-paiement-v1.jpg",
         duration: 15,
         role: "Copropriétaire",
@@ -613,7 +609,7 @@ export const home: SiteContent["home"] = {
       {
         id: "hote",
         lang: "English",
-        mp4: "/media/v2/film-hote-v1.mp4",
+        mp4: "/media/v2/film-hote-v2.mp4",
         poster: "/media/v2/film-hote-v1.jpg",
         duration: 15,
         role: "Propriétaire, location courte durée",
@@ -655,19 +651,20 @@ export const home: SiteContent["home"] = {
       {
         id: "cabinet",
         lang: "Darija",
-        mp4: "/media/v2/film-cabinet-v1.mp4",
-        poster: "/media/v2/film-cabinet-v1.jpg",
+        mp4: "/media/v2/film-cabinet-v2.mp4",
+        poster: "/media/v2/film-cabinet-v2.jpg",
         duration: 15,
         role: "Gestionnaire de cabinet",
         place: "Bureau du cabinet",
         title: "40 immeubles, un seul écran.",
         captionStyle: "box",
-        // Sous-titres français d'un film parlé en darija ; calés sur la voix.
+        // Sous-titres français d'un film parlé en darija ; calés sur la voix de la v2
+        // (retournée le 23 déc. 2026 : texte vocalisé, « ʿimāra » prononcé comme il faut).
         captions: [
-          { from: 0.3, to: 2.0, text: "J'ai 40 immeubles." },
-          { from: 3.3, to: 5.4, text: "Chacun avec ses propres comptes." },
-          { from: 7.0, to: 10.1, text: "Celui qui n'a pas payé reçoit le rappel tout seul." },
-          { from: 11.3, to: 13.4, text: "Et moi, je vois tout sur un seul écran." },
+          { from: 0.2, to: 2.1, text: "J'ai 40 immeubles." },
+          { from: 3.7, to: 6.1, text: "Chacun avec ses propres comptes." },
+          { from: 7.2, to: 10.1, text: "Celui qui n'a pas payé reçoit le rappel tout seul." },
+          { from: 11.4, to: 14.2, text: "Et moi, je vois tout sur un seul écran." },
         ],
         proof: { label: "PORTEFEUILLE DU CABINET", value: "Comptes cloisonnés · relances automatiques" },
         href: "/pour-cabinet-syndic",
