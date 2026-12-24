@@ -1,3 +1,4 @@
+import { ART } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const features: SiteContent["features"] = {
@@ -7,8 +8,8 @@ export const features: SiteContent["features"] = {
   crumb: "FONCTIONNALITÉS",
   title: "Tout le produit sur une page.",
   lede: "9 domaines, un seul modèle de données. Une dépense saisie par le gardien devient une ligne d'annexe, un point d'ordre du jour et une quote-part sur la quittance d'un lot — sans que personne ne la retape.",
-  image: "/images/residence-hero.jpg",
-  imageAlt: "Résidence en copropriété gérée avec SyndicUp",
+  image: ART["page-fonctionnalites"].src,
+  imageAlt: ART["page-fonctionnalites"].alt,
   cards: [
     {
       href: "/comptabilite-annexes",
@@ -102,8 +103,6 @@ export const tarifs: SiteContent["tarifs"] = {
     "Un prix par lot et par mois, TTC, selon le standing de la résidence : Essentiel 5,90 MAD, Standard 9,90 MAD, Prestige 14,90 MAD — 5,00, 8,40 et 12,60 MAD avec la remise fondateur de 15 %. Cabinets de 3,90 à 2,60 MAD HT. Mise en service offerte en facturation annuelle. 30 jours avec vos propres données.",
   crumb: "TARIFS",
   title: "9,90 MAD par appartement et par mois. Le prix est sur cette page.",
-  heroImage: "/images/maroc/marrakech-koutoubia-hd.jpg",
-  heroImageAlt: "Marrakech, la Koutoubia et les toits de la médina au coucher du soleil",
   lede: "30 jours avec vos propres données, reprise faite par nous : si vous ne continuez pas, vous ne payez rien. Ensuite, un prix par lot et par mois, TTC, facturé à la copropriété et voté une fois en AG — en général 2 à 3 % de vos charges. Remise fondateur de 15 % pour les 100 premières résidences, jusqu'au 31 mars 2027.",
   facts: [
     { k: "Essai", v: "30 jours avec vos données" },
@@ -498,8 +497,6 @@ export const securite: SiteContent["securite"] = {
     "Cloisonnement appliqué dans l'application et dans la base (RLS), chiffrement en transit et au repos, sauvegardes restaurées pour de vrai, traitement déclaré à la CNDP.",
   crumb: "SÉCURITÉ",
   title: "2 couches d'isolation, aucune confiance accordée à l'autre.",
-  heroImage: "/images/maroc/ciel-oiseaux-hd.jpg",
-  heroImageAlt: "Vol d'oiseaux dans un ciel bleu, à contre-jour",
   lede: "Le cloisonnement entre copropriétés est appliqué 2 fois : dans l'application, et dans la base de données elle-même. Les 2 doivent être vraies en même temps — l'une n'est jamais une excuse pour relâcher l'autre.",
   facts: [
     { k: "Hébergement", v: "Union européenne" },
@@ -598,24 +595,22 @@ export const ressources: SiteContent["ressources"] = {
     "Guides du Décret 2.23.700, explication des 12 annexes, checklist de clôture, modèles de convocation et de PV, calculateur de catégorie. En accès libre, FR et AR.",
   crumb: "RESSOURCES",
   title: "Ce que la loi demande, expliqué par ceux qui l'ont codé.",
-  heroImage: "/images/maroc/rabat-kasbah-large-hd.jpg",
-  heroImageAlt: "Kasbah des Oudayas à Rabat, vue depuis le Bouregreg",
   lede: "Guides, modèles et outils, en accès libre. Utiles même si vous ne devenez jamais client.",
   pillarKicker: "GUIDE PILIER · MIS À JOUR SEPT. 2026",
   pillarTitle: "Le Décret 2.23.700, lu ligne par ligne pour un syndic",
   pillarBody:
     "Ce que le texte exige vraiment, dans quel ordre, avec quelles échéances — et ce qui reste à faire confirmer par un juriste.",
   pillarCta: "Lire le guide →",
-  pillarImage: "/images/residence-hero.jpg",
-  pillarImageAlt: "Façade d'une résidence en copropriété",
+  pillarImage: ART["art-decret"].src,
+  pillarImageAlt: ART["art-decret"].alt,
   cards: [
     {
       href: "/ressources/les-12-annexes-expliquees",
       kicker: "GUIDE",
       title: "Les 12 annexes expliquées",
       desc: "À quoi sert chaque état comptable, qui le lit, et ce qui le rend contestable.",
-      image: "/images/residence-courtyard.jpg",
-      imageAlt: "Cour intérieure d'une résidence",
+      image: ART["art-annexes"].src,
+      imageAlt: ART["art-annexes"].alt,
       tone: "plain",
     },
     {
@@ -631,8 +626,8 @@ export const ressources: SiteContent["ressources"] = {
       kicker: "CHECKLIST",
       title: "Clôture 2026",
       desc: "Les 14 gestes à faire avant votre AG, dans l'ordre, avec les délais.",
-      image: "/images/residence-entrance.jpg",
-      imageAlt: "Entrée d'une résidence",
+      image: ART["art-cloture"].src,
+      imageAlt: ART["art-cloture"].alt,
       tone: "plain",
     },
     {
@@ -640,6 +635,8 @@ export const ressources: SiteContent["ressources"] = {
       kicker: "MODÈLE · FR & AR",
       title: "Convocation d'AG",
       desc: "Mentions obligatoires, ordre du jour, formulaire de pouvoir.",
+      image: ART["art-convocation"].src,
+      imageAlt: ART["art-convocation"].alt,
       tone: "plain",
     },
     {
@@ -647,6 +644,8 @@ export const ressources: SiteContent["ressources"] = {
       kicker: "MODÈLE · FR & AR",
       title: "PV d'assemblée générale",
       desc: "Structure complète : présence, pouvoirs, votes par tantièmes, contestations.",
+      image: ART["art-pv"].src,
+      imageAlt: ART["art-pv"].alt,
       tone: "plain",
     },
     {
@@ -748,10 +747,8 @@ export const apropos: SiteContent["apropos"] = {
     { icon: "gift", title: "Un prix qu'on peut porter en AG", desc: "30 jours avec vos propres données, puis 1 à 3 % du budget d'une résidence, TTC, affiché publiquement. Le résident ne paie jamais." },
     { icon: "sms", title: "Dans les 2 langues, pour de vrai", desc: "L'arabe se lit de droite à gauche jusque dans les documents générés. Ce n'est pas une traduction posée sur une interface française." },
   ],
-  heroImage: "/images/maroc/casablanca-coucher-hd.jpg",
-  heroImageAlt: "Toits de Casablanca au coucher du soleil, la mosquée Hassan II à l'horizon",
-  image: "/images/maroc/chefchaouen-ruelle-hd.jpg",
-  imageAlt: "Ruelle blanche et bleue d'une médina marocaine",
+  image: ART["about-origine"].src,
+  imageAlt: ART["about-origine"].alt,
   paras: [
     "SyndicUp est né d'une clôture d'exercice ratée. Un immeuble de 48 lots à Casablanca, un syndic bénévole consciencieux, 3 classeurs, un tableur — et l'impossibilité de produire, en janvier, des comptes que personne n'avait tenus en mars.",
     "Le Décret 2.23.700 a changé la nature du problème. Il ne demande plus de la bonne volonté, il demande des documents. Un logiciel qui n'est pas capable de les produire depuis les écritures de l'année n'est pas un logiciel de syndic : c'est un cahier avec une interface.",
@@ -778,8 +775,6 @@ export const contact: SiteContent["contact"] = {
     "WhatsApp, reprise de données, cabinets et promoteurs, données personnelles — les bonnes adresses pour joindre SyndicUp, en français ou en arabe.",
   crumb: "CONTACT",
   title: "WhatsApp d'abord. C'est plus rapide pour vous.",
-  heroImage: "/images/maroc/tanger-baie-hd.jpg",
-  heroImageAlt: "Tanger et sa baie au coucher du soleil, la médina blanche et le port",
   lede: "Nous répondons pendant les heures ouvrables, en français ou en arabe. Si vous préférez le mail ou le téléphone, c'est en bas.",
   whatsappTitle: "WhatsApp",
   whatsappBody:

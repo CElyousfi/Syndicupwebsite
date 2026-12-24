@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLine } from "@/components/brand-line";
+import { scribbleFor } from "@/components/brand-paths";
 import { DemoEmailForm } from "@/components/demo-email-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { UiIcon, type UiIconName } from "@/components/icons";
@@ -39,7 +41,7 @@ export function PageHero({
   lede: string;
   /** L'écran illustré à droite ; sans scène, le fold reste centré. */
   scene?: SceneData;
-  /** Une vraie photo en fond de tout le fold, le texte passe en blanc (fold centré uniquement). */
+  /** Une ville peinte en fond de tout le fold, le texte passe en blanc (fold centré uniquement). */
   photo?: { image: string; alt: string; position?: string };
   email?: { label: string; placeholder: string; cta: string };
   /** Trois ou quatre faits courts sous le chapô : « 12 / 12 annexes », « FR & AR »… */
@@ -65,10 +67,10 @@ export function PageHero({
             priority
             sizes="100vw"
             quality={95}
-            className="object-cover"
+            className="ken-burns object-cover"
             style={{ objectPosition: photo.position ?? "center 40%" }}
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_18_22_/_0.6)_0%,rgb(16_18_22_/_0.42)_45%,rgb(16_18_22_/_0.72)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_18_22_/_0.62)_0%,rgb(16_18_22_/_0.46)_45%,rgb(16_18_22_/_0.76)_100%)]" />
         </>
       ) : (
         <HeroBackdrop />
@@ -76,14 +78,19 @@ export function PageHero({
       <section className={`shell relative pb-16 pt-10 lg:pb-24 lg:pt-14 ${onPhoto ? "flex min-h-[calc(100svh-70px)] flex-col" : ""}`}>
         <Crumb locale={locale} home={crumbHome} trail={crumb} />
         <div
+          data-entering="true"
           className={`mt-8 grid items-center gap-12 ${
             split ? "lg:grid-cols-[1fr_1.1fr]" : "mx-auto max-w-[820px] text-center"
           } ${onPhoto ? "my-auto w-full py-8" : ""}`}
         >
           <div>
-            <span className="kicker inline-block !text-[12.5px] !text-action-deep">{kicker}</span>
-            <h1 className="h-page mt-5 text-balance text-ink">{title}</h1>
-            <p className="lede mt-5 max-w-[620px] text-pretty">{lede}</p>
+            <span className="hero-enter kicker inline-block !text-[12.5px] !text-action-deep">{kicker}</span>
+            <h1 className="hero-enter h-page mt-5 text-balance text-ink" style={{ ["--d" as string]: "70ms" }}>
+              {title}
+            </h1>
+            <p className="hero-enter lede mt-5 max-w-[620px] text-pretty" style={{ ["--d" as string]: "160ms" }}>
+              {lede}
+            </p>
             {email && (
               <DemoEmailForm
                 locale={locale}
@@ -110,7 +117,13 @@ export function PageHero({
             )}
             {children}
           </div>
-          {scene && <Scene scene={scene} priority sizes="(max-width: 1024px) 100vw, 680px" />}
+          {scene && (
+            // Le blanc de la peinture se fond dans le fond teinté du fold (multiply, posé sur
+            // le bloc le plus extérieur : un bloc transformé isole ses enfants du fond).
+            <div className="hero-enter scene-blend" style={{ ["--d" as string]: "220ms" }}>
+              <Scene scene={scene} priority sizes="(max-width: 1024px) 100vw, 680px" />
+            </div>
+          )}
         </div>
       </section>
     </div>
@@ -185,7 +198,7 @@ export function FeatureRows({ rows }: { rows: FeatureRow[] }) {
           key={r.heading}
           className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]"
         >
-          <div className={i % 2 === 1 ? "md:order-2" : ""}>
+          <div className={i % 2 === 1 ? "md:order-2" : ""} data-reveal={i % 2 === 1 ? "end" : "start"}>
             {r.step && <span className="kicker">{r.step}</span>}
             <h3 className="h-block mt-3">{r.heading}</h3>
             <p className="mt-4 text-[18px] leading-[1.6] text-body">{r.body}</p>
@@ -197,7 +210,9 @@ export function FeatureRows({ rows }: { rows: FeatureRow[] }) {
               ))}
             </ul>
           </div>
-          <div className={i % 2 === 1 ? "md:order-1" : ""}>{r.visual}</div>
+          <div className={i % 2 === 1 ? "md:order-1" : ""} data-reveal={i % 2 === 1 ? "start" : "end"}>
+            {r.visual}
+          </div>
         </div>
       ))}
     </div>
@@ -248,12 +263,9 @@ const STAT_TONES = [
   { from: "#4c6c5a", to: "#5c7f6b", stroke: "#6f927e", text: "text-white" },
 ] as const;
 
-const SCRIBBLE =
-  "M -60 70 C 30 -40 150 10 128 100 C 106 190 -20 220 26 140 C 72 60 210 20 240 110 C 270 200 160 310 92 250 C 24 190 120 100 330 150";
-
 export function StatTiles({ stats, id }: { stats: Stat[]; id: string }) {
   return (
-    <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))]">
+    <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))]" data-reveal-children>
       {stats.map((s, i) => {
         const t = STAT_TONES[i % STAT_TONES.length]!;
         const gid = `${id}-${i}`;
@@ -270,10 +282,12 @@ export function StatTiles({ stats, id }: { stats: Stat[]; id: string }) {
                 </linearGradient>
               </defs>
               <rect width="256" height="256" fill={`url(#${gid})`} />
-              <path d={SCRIBBLE} transform={i % 2 ? "scale(-1 1) translate(-256 0)" : ""} stroke={t.stroke} strokeWidth="32" strokeLinecap="round" fill="none" />
+              <BrandLine d={scribbleFor(id, i)} stroke={t.stroke} strokeWidth={32} duration={2.4} delay={i * 0.12} />
             </svg>
             <span className="relative flex items-baseline gap-1.5">
-              <span className="tnum text-[46px] font-bold leading-none tracking-[-0.03em]">{s.value}</span>
+              <span className="tnum text-[46px] font-bold leading-none tracking-[-0.03em]" data-count>
+                {s.value}
+              </span>
               {s.unit && <span className="text-[18px] font-semibold leading-none opacity-90">{s.unit}</span>}
             </span>
             <span className="relative mt-3 block max-w-[200px] text-[17px] font-semibold leading-[1.2] text-pretty opacity-95">
@@ -347,8 +361,8 @@ export function AudienceGrid({ items, locale }: { items: Audience[]; locale: Loc
         return (
           <div key={a.title} className="card card-lift flex flex-col p-7">
             {art && (
-              <div className="mx-auto w-full max-w-[200px]">
-                <Image src={art.src} alt="" width={art.width} height={art.height} quality={95} sizes="200px" className="h-auto w-full" />
+              <div className="mx-auto w-full max-w-[220px]">
+                <Scene scene={{ ...art, alt: "" }} sizes="220px" />
               </div>
             )}
             <h3 className="mt-5 text-[19px] font-bold text-ink">{a.title}</h3>

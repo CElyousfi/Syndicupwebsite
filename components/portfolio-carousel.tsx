@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Cover } from "@/components/cover";
 import Link from "next/link";
 import {
   useCallback,
@@ -172,18 +172,14 @@ export function PortfolioCarousel({
                   draggable={false}
                   className="portfolio-card group block aspect-[3/5] !h-auto"
                 >
-                  <Image
+                  <Cover
                     src={card.image}
                     alt={card.imageAlt}
-                    fill
                     sizes="(max-width: 640px) 80vw, (max-width: 1024px) 46vw, 300px"
-                    quality={95}
-                    loading="eager"
-                    draggable={false}
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="portfolio-art transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <span className="portfolio-card-body">
-                    <span className="text-[clamp(22px,1.9vw,28px)] font-bold leading-[1.2] text-white">
+                    <span className="text-[clamp(22px,1.9vw,28px)] font-bold leading-[1.2] text-ink">
                       {card.title}
                     </span>
                   </span>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Cover } from "@/components/cover";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UiIcon, type UiIconName } from "@/components/icons";
 import { PageHero } from "@/components/page-blocks";
 import { getContent, href, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -46,7 +47,7 @@ export default async function ResourcesPage({
         kicker={r.crumb}
         title={r.title}
         lede={r.lede}
-        photo={{ image: r.heroImage, alt: r.heroImageAlt, position: "center 0%" }}
+        scene={ART["page-ressources"]}
       />
 
       {/* ── Le guide pilier ─────────────────────────────────────────────── */}
@@ -68,13 +69,11 @@ export default async function ResourcesPage({
               </span>
             </div>
             <div className="relative min-h-[300px]">
-              <Image
+              <Cover
                 src={r.pillarImage}
-                quality={95}
                 alt={r.pillarImageAlt}
-                fill
                 sizes="(max-width: 900px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>
           </div>
@@ -88,7 +87,7 @@ export default async function ResourcesPage({
               <>
                 {card.image ? (
                   <div className="relative h-[180px]">
-                    <Image src={card.image} alt={card.imageAlt ?? ""} fill quality={95} sizes="(max-width: 900px) 100vw, 33vw" className="object-cover" />
+                    <Cover src={card.image} alt={card.imageAlt ?? ""} sizes="(max-width: 900px) 100vw, 33vw" />
                   </div>
                 ) : (
                   <div className="px-7 pt-7">

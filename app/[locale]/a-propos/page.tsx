@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Cover } from "@/components/cover";
 import { notFound } from "next/navigation";
 import { CityGrid } from "@/components/city-grid";
 import { UiIcon } from "@/components/icons";
 import { PageHero, SectionHead } from "@/components/page-blocks";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         kicker={a.crumb}
         title={a.title}
         lede={a.lede}
-        photo={{ image: a.heroImage, alt: a.heroImageAlt }}
+        scene={ART["about-hero"]}
       />
 
       <section className="shell section-pad">
@@ -53,8 +54,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </p>
             ))}
           </div>
-          <div className="relative min-h-[360px] overflow-hidden rounded-2xl">
-            <Image src={a.image} alt={a.imageAlt} fill quality={95} sizes="(max-width: 1024px) 100vw, 520px" className="object-cover object-[center_30%]" />
+          <div className="relative min-h-[360px] overflow-hidden rounded-2xl border border-hairline bg-white">
+            <Cover src={a.image} alt={a.imageAlt} sizes="(max-width: 1024px) 100vw, 520px" />
           </div>
         </div>
       </section>

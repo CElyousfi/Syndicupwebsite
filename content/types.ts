@@ -1,4 +1,4 @@
-import type { IllustrationKey } from "@/content/scenes";
+import type { IllustrationKey, Scene } from "@/content/scenes";
 
 /**
  * Forme du contenu du site. `fr.ts` et `ar.ts` implémentent tous les deux
@@ -31,9 +31,9 @@ export type CityCard = {
   answer: string;
   href: string;
   linkLabel: string;
+  /** L'affiche d'une ville peinte : elle tourne en boucle dans la carte. */
   image: string;
   alt: string;
-  position: string;
 };
 
 export type DetailSlug = (typeof DETAIL_SLUGS)[number];
@@ -126,6 +126,8 @@ export interface PillarCard {
   mockup: MockupKind;
   /** Illustration propre à l'accueil ; la maquette reste le repli. */
   illustration: IllustrationKey;
+  /** Ce que le produit fait pendant la scène : 1 ou 2 notifications posées sur l'illustration. */
+  chips?: HeroChip[];
   /** Fond du panneau qui porte la maquette. */
   tone: "mist" | "sand" | "lilac" | "tosca";
   title: string;
@@ -192,7 +194,7 @@ export interface HeroFold {
   cta: string;
   /** Le film en boucle sous le message (fond blanc, posé en multiply). */
   film: {
-    webm: string;
+    webm?: string;
     mp4: string;
     poster: string;
     /** La même boucle en image animée, quand la vidéo ne peut pas démarrer seule. */
@@ -200,6 +202,68 @@ export interface HeroFold {
     animWebp: string;
     label: string;
   };
+  /** Notifications du produit qui passent autour du film (ordinateur seulement, décoratives). */
+  chips?: HeroChip[];
+}
+
+/** Une notification du fold : pictogramme, événement, détail chiffré de la résidence de démonstration. */
+export interface HeroChip {
+  icon: "check" | "review" | "sms" | "assembly" | "bank";
+  tone: "sage" | "sand" | "tosca" | "lilac";
+  title: string;
+  meta: string;
+}
+
+/**
+ * « En situation » : une courte vidéo verticale (9:16) par métier. Ce sont des
+ * mises en scène tournées pour SyndicUp, jamais des témoignages de clients :
+ * la section le dit (`note`).
+ */
+export interface Story {
+  id: string;
+  mp4: string;
+  webm?: string;
+  poster: string;
+  /** Durée du film, en secondes (affichée avant le chargement). */
+  duration: number;
+  /** Le métier montré : « Copropriétaire », « Syndic bénévole »… */
+  role: string;
+  /** La langue parlée dans le film, telle qu'elle s'écrit : « Français », « الدارجة », « English », « Español ». */
+  lang: string;
+  /** Le lieu, en pastille sur la carte : « Hall de l'immeuble »… */
+  place: string;
+  /** Le sujet du film, en titre sous la carte : une situation, jamais un avis. */
+  title: string;
+  /** Les sous-titres, calés sur la voix (secondes). */
+  captions: { from: number; to: number; text: string }[];
+  /** L'habillage des sous-titres : un par film, comme s'ils venaient de 4 mains différentes. */
+  captionStyle: "box" | "lime" | "bold" | "mono";
+  /** Ce que le produit affiche à ce moment-là : libellé + valeur. */
+  proof: { label: string; value: string };
+  href: string;
+  linkLabel: string;
+}
+
+export interface StoriesBlock {
+  kicker: string;
+  title: string;
+  lede: string;
+  /** Mention sous la section : mise en scène, images générées par IA. */
+  note: string;
+  soundOn: string;
+  soundOff: string;
+  play: string;
+  pause: string;
+  close: string;
+  seek: string;
+  /** Filtre par langue : « Toutes ». */
+  all: string;
+  /** Flèches du rail. */
+  prev: string;
+  next: string;
+  /** Mention des films qui ne sont pas en français : « sous-titré en français ». */
+  subtitled: string;
+  items: Story[];
 }
 
 /** Trio « conformité intégrée » : trois blocs alternés sous fond sombre. */
@@ -455,6 +519,7 @@ export interface SiteContent {
     ticker: { label: string; ariaLabel: string; items: TickerItem[] };
     /** Ruban défilant : ces chiffres alternent avec les photos. */
     stats: Stat[];
+    /** Images du ruban : l'affiche d'une scène peinte y tourne en boucle (components/cover.tsx). */
     statPhotos: { image: string; alt: string }[];
     /** Film de lancement (65 s), sous la barre de confiance. */
     video: {
@@ -472,6 +537,8 @@ export interface SiteContent {
     /** Carrousel du fold : un fold complet par diapositive, en boucle. */
     /** Le fold vivant, en ligne. */
     hero: HeroFold;
+    /** « En situation » : le mur de vidéos par métier. Sans vidéo, la section ne s'affiche pas. */
+    stories?: StoriesBlock;
     /** Les anciennes diapositives du fold (carrousel retiré le 15 oct. 2026). Conservées pour leurs cartes. */
     heroSlides: HeroSlide[];
 
@@ -591,6 +658,8 @@ export interface SiteContent {
   };
 
   details: Record<DetailSlug, DetailPage>;
+  /** Le visuel de chaque étape des pages de détail : scène peinte + notification du produit. */
+  detailVisuals: Record<DetailSlug, { scene: Scene; chip: HeroChip }[]>;
   articles: Record<ArticleSlug, ArticlePage>;
 
   detailCommon: {
@@ -618,8 +687,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     /** Faits sous le chapô : essai, TTC, remise fondateur… */
     facts: { k: string; v: string }[];
@@ -760,8 +827,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     facts: { k: string; v: string }[];
     diagram: {
@@ -791,8 +856,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     pillarKicker: string;
     pillarTitle: string;
@@ -865,8 +928,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     image: string;
     imageAlt: string;
     lede: string;
@@ -885,8 +946,6 @@ export interface SiteContent {
     metaDescription: string;
     crumb: string;
     title: string;
-    heroImage: string;
-    heroImageAlt: string;
     lede: string;
     whatsappTitle: string;
     whatsappBody: string;

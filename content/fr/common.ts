@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { PAINTED } from "../scenes";
 import type { SiteContent } from "../types";
 
 export const common: SiteContent["common"] = {
@@ -164,7 +165,7 @@ export const cta: SiteContent["cta"] = {
   emailPlaceholder: "Votre e-mail professionnel",
   primary: "Réserver une démo",
   note: "Démo de 20 minutes, en français ou en arabe. Nom, téléphone, nombre de lots — c'est tout.",
-  image: "/images/residence-hero.jpg",
+  image: PAINTED.benevole.src,
   bullets: [
     "30 jours avec vos données, rien à payer si vous ne continuez pas",
     "Reprise faite par nous pendant l'essai",

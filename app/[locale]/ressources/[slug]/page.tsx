@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Cover } from "@/components/cover";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumb } from "@/components/site-chrome";
@@ -60,8 +60,8 @@ export default async function ArticlePage({
               <p className="lede mt-5 max-w-[620px] text-pretty">{a.lede}</p>
               <p className="kicker-sm mt-6">{a.meta}</p>
             </div>
-            <div className="relative min-h-[300px] overflow-hidden rounded-2xl lg:min-h-[380px]">
-              <Image src={a.image} alt={a.imageAlt} fill quality={95} sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" priority />
+            <div className="relative min-h-[300px] overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-lift)] lg:min-h-[380px]">
+              <Cover src={a.image} alt={a.imageAlt} sizes="(max-width: 1024px) 100vw, 600px" priority />
             </div>
           </div>
         </section>

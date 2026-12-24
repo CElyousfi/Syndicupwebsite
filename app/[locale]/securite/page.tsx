@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SecurityIcon, UiIcon } from "@/components/icons";
 import { MiniFaq, PageHero, SectionHead } from "@/components/page-blocks";
 import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { ART } from "@/content/scenes";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -23,7 +24,7 @@ export async function generateMetadata({
   };
 }
 
-/** Schéma des deux couches d'isolation — la « photo » de cette page est un schéma. */
+/** Schéma des deux couches d'isolation, posé sur une bande sombre sous le haut de page. */
 function IsolationDiagram({
   tenants,
   appLayer,
@@ -126,10 +127,17 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
         kicker={s.crumb}
         title={s.title}
         lede={s.lede}
-        photo={{ image: s.heroImage, alt: s.heroImageAlt, position: "center 30%" }}
+        scene={ART["page-securite"]}
         facts={s.facts}
-      >
-        <div className="mt-10">
+      />
+
+      {/* ── Le schéma des 2 couches, sur sa bande sombre ─────────────────── */}
+      <section className="relative overflow-hidden bg-ink py-16 lg:py-20">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(70%_90%_at_18%_0%,rgb(47_159_106_/_0.22)_0%,transparent_60%),radial-gradient(60%_80%_at_88%_100%,rgb(82_129_140_/_0.25)_0%,transparent_60%)]"
+        />
+        <div className="shell relative" data-reveal>
           <IsolationDiagram
             tenants={s.diagram.tenants}
             appLayer={s.diagram.appLayer}
@@ -138,7 +146,7 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
             lotsUnit={s.diagram.lotsUnit}
           />
         </div>
-      </PageHero>
+      </section>
 
       {/* ── Quatre principes ────────────────────────────────────────────── */}
       <section className="shell section-pad">

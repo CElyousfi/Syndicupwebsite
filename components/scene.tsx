@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { driftStyle } from "@/components/art-drift";
+import { SceneClip } from "@/components/scene-clip";
 import type { Scene as SceneData } from "@/content/scenes";
 
 /**
@@ -10,7 +12,10 @@ import type { Scene as SceneData } from "@/content/scenes";
  *   l'image (#f4f3ef) : la scène semble posée sur une tuile teintée. C'est
  *   le rendu à l'intérieur des cartes, blanches ou sombres.
  *
- * La taille vient de la scène elle-même.
+ * La taille vient de la scène elle-même. Une scène qui a son `clip` (les
+ * scènes peintes) s'anime : voir components/scene-clip.tsx. Une peinture
+ * fixe (`still`) se pose de la même façon, et un lent travelling la fait
+ * respirer (components/art-drift.ts).
  */
 export function Scene({
   scene,
@@ -28,6 +33,40 @@ export function Scene({
   aspect?: string;
   className?: string;
 }) {
+  if (scene.clip) {
+    // Les scènes peintes se fondent dans le blanc : pas de coins, pas de cadre.
+    return (
+      <div
+        className={`scene-painted ${aspect ? "scene-fit" : ""} ${className}`}
+        style={aspect ? { aspectRatio: aspect } : undefined}
+      >
+        <SceneClip scene={scene} />
+      </div>
+    );
+  }
+  if (scene.still) {
+    return (
+      <div
+        className={`scene-painted scene-still ${aspect ? "scene-fit" : ""} ${className}`}
+        style={aspect ? { aspectRatio: aspect } : undefined}
+      >
+        <div style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
+          <Image
+            src={scene.src}
+            alt={scene.alt}
+            width={scene.width}
+            height={scene.height}
+            sizes={sizes}
+            quality={95}
+            priority={priority}
+            draggable={false}
+            className="art-drift select-none"
+            style={driftStyle(scene.src)}
+          />
+        </div>
+      </div>
+    );
+  }
   if (aspect) {
     return (
       <div className={`relative overflow-hidden bg-white ${className}`} style={{ aspectRatio: aspect }}>

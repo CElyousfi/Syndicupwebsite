@@ -10,6 +10,7 @@ import { getContent, isLocale, LOCALES, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { MetaPixel } from "@/components/meta-pixel";
 import { CookieConsent } from "@/components/cookie-consent";
+import { MotionRoot } from "@/components/motion";
 import "../globals.css";
 
 const notoArabic = localFont({
@@ -106,6 +107,7 @@ export default async function LocaleLayout({
         >
           {c.common.skipToContent}
         </a>
+        <MotionRoot />
         <SiteHeader locale={typed} c={c} />
         <main id="contenu">{children}</main>
         <CtaBand locale={typed} c={c} />

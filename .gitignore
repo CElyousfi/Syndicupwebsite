@@ -9,3 +9,9 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Médias récupérés au build (scripts/fetch-media.mjs) — les affiches .jpg, elles, sont suivies
+/public/media/v2/*.mp4
+/public/media/v2/*.avif
+/public/media/v2/*.webp
+/public/media/v2/.archive*

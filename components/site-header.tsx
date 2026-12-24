@@ -5,14 +5,20 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { usePathname } from "next/navigation";
 import { ProductIcon } from "@/components/icons";
+import { SceneClip } from "@/components/scene-clip";
+import { MENU_MEDIA } from "@/content/menu-media";
 import type { IconName, SiteContent } from "@/content/types";
 import { href, type Locale } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/site";
 
 type MenuKey = "features" | "who" | "resources" | "all" | null;
 
-/** Les pages dont le fold est une photo pleine page : l'en-tête s'y pose en blanc. */
-const PHOTO_HERO_PATHS = ["/a-propos", "/tarifs", "/contact", "/securite", "/ressources"];
+/**
+ * Les pages dont le fold est une photo sombre pleine page : l'en-tête s'y pose
+ * en blanc. Plus aucune depuis déc. 2026 (chaque page a sa peinture, sur fond
+ * clair) ; la liste reste pour une page qui reprendrait un fond photo.
+ */
+const PHOTO_HERO_PATHS: string[] = [];
 
 /** Au-dessus de cette largeur la navigation complète tient sans passer à la ligne. */
 const WIDE_BREAKPOINT = 1060;
@@ -188,36 +194,68 @@ function MegaMenu({
   locale: Locale;
   links: { href: string; title: string; desc: string; badge?: string; icon?: IconName }[];
 }) {
+  // La scène du panneau de droite suit le lien survolé (ou atteint au clavier).
+  const first = links.find((l) => MENU_MEDIA[l.href]) ?? links[0];
+  const [hot, setHot] = useState(first?.href ?? "");
+  const shown = links.find((l) => l.href === hot) ?? first;
+  const scene = shown ? MENU_MEDIA[shown.href] : undefined;
+
   return (
     <div className="border-t border-rule bg-white shadow-[var(--shadow-menu)]">
-      <div className="shell grid gap-x-7 gap-y-1.5 pb-[30px] pt-[26px] [grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))]">
-        {links.map((l) => {
-          const isOverview = l.title.includes("→");
-          return (
-            <Link
-              key={l.href}
-              href={href(locale, l.href)}
-              className={`flex items-start gap-3 rounded-2xl px-3.5 py-3 ${
-                isOverview ? "bg-sand-tint hover:bg-sand-line" : "hover:bg-action-wash"
-              }`}
-            >
-              {l.icon && (
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-ground">
-                  <ProductIcon name={l.icon} size={20} />
+      <div className="shell flex items-stretch gap-8 pb-[30px] pt-[26px]">
+        <div className="grid min-w-0 flex-1 content-start gap-x-7 gap-y-1.5 [grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))]">
+          {links.map((l) => {
+            const isOverview = l.title.includes("→");
+            const on = scene && l.href === shown?.href;
+            return (
+              <Link
+                key={l.href}
+                href={href(locale, l.href)}
+                onPointerEnter={() => MENU_MEDIA[l.href] && setHot(l.href)}
+                onFocus={() => MENU_MEDIA[l.href] && setHot(l.href)}
+                data-on={on || undefined}
+                className={`menu-link flex items-start gap-3 rounded-2xl px-3.5 py-3 ${
+                  isOverview ? "bg-sand-tint hover:bg-sand-line" : "hover:bg-action-wash"
+                }`}
+              >
+                {l.icon && (
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-ground">
+                    <ProductIcon name={l.icon} size={20} />
+                  </span>
+                )}
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
+                    {l.title}
+                    {l.badge && (
+                      <span className="badge bg-action-tint text-[10px] text-action">{l.badge}</span>
+                    )}
+                  </span>
+                  <span className="mt-[3px] block text-[13.5px] text-soft">{l.desc}</span>
                 </span>
-              )}
-              <span className="min-w-0">
-                <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
-                  {l.title}
-                  {l.badge && (
-                    <span className="badge bg-action-tint text-[10px] text-action">{l.badge}</span>
-                  )}
-                </span>
-                <span className="mt-[3px] block text-[13.5px] text-soft">{l.desc}</span>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Le panneau vivant : la scène peinte du lien survolé, en boucle. */}
+        {scene && shown && (
+          <Link
+            href={href(locale, shown.href)}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="menu-stage hidden w-[340px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-hairline bg-white xl:flex"
+          >
+            <span key={scene.clip?.mp4} className="menu-stage-clip block">
+              <SceneClip scene={scene} />
+            </span>
+            <span className="block border-t border-hairline px-5 py-4">
+              <span className="block text-[15px] font-bold leading-[1.3] text-ink">
+                {shown.title.replace(/\s*→\s*$/, "")}
               </span>
-            </Link>
-          );
-        })}
+              <span className="mt-1 block text-[13px] leading-[1.45] text-soft">{shown.desc}</span>
+            </span>
+          </Link>
+        )}
       </div>
     </div>
   );
